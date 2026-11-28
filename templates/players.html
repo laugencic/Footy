@@ -1,37 +1,37 @@
+{% extends 'main.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Players</title>
+
+
+{% block body %}
     <script src="{% static 'js/players.js'%}"></script>
-</head>
-<body>
-    <h1>This is the players section</h1>
+    <body>
+        <h3>What is the player's name?</h3>
+        <div id="container">
+            {% if player %}
+                <!-- <h2>{{ player.name }}</h2>
+                <p>{{ player.nationality }}</p> -->
+                <p>{{player.player_id}}</p>
+                <img src="{{ player.photo }}" width="200">
+            
+            {% else %}
+                <h1>No player found</h1>
+            {% endif %}
 
-    <div id="container">
-        {% if message %}
-            <p>{{ message }}</p>
-        {% endif %}
+        </div>
 
-        {% if error %}
-            <p>{{ error }}</p>
-        {% endif %}
+        <form method="post" id="player_answer">
+            {% csrf_token %}
+            <input type="text"placeholder='Player Name:' name="player_answer" id="answer"><br><br>
 
-        {% if player %}
-            <h2>{{ player.name }}</h2>
-            <p>{{ player.nationality }}</p>
+            {% if player %}
+                <input type="text" hidden value="{{ player_id}}" name="player_id_submitted">
+            {% endif %}
 
-            <img src="{{ player.photo }}" width="200">
-        {% endif %}
+            <button type="submit" id="submit" name="answer">Submit</button>
+            <button type="button" id="next" name="action">Next</button>
+        </form>
 
-    </div>
+    </body> <br><br>
 
-    <form method="post" id="player_answer">
-        {% csrf_token %}
-        <input type="text"placeholder='Player Name:' name="player_answer">
-        <button type="submit">Submit</button>
-    </form>
-</body>
+{% endblock %}
 </html>

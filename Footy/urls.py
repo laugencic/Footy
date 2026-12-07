@@ -4,6 +4,6 @@ from django.urls import path,include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('core/',include('core.urls')),
-    path('',include('metrics.urls'))
+    path('',include('core.urls')),
+    path('metrics/',include('metrics.urls'))
 ]

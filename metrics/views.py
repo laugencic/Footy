@@ -1,38 +1,52 @@
-from django.shortcuts import render
-from core.models import Player,Team
-import random
+from django.shortcuts import render,redirect
+from .models import Profile
+from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login
+from django.contrib import messages
 
 # these will be where the user interactions are handled 
-def randomizer(request):
-    players=Player.objects.all()
-
-    # converts the list of all players and selects one at ranmdom
-    if players.exists():
-        player=random.choice(list(players))
-
-    else:
-        player=None
-        print('No player found')
-
-    return render(request,'players.html',{'player':player})
 
 
-def points_logic(request):
-    # calculate how each point is awarded
-    pass
+def register(request):
+    if request.method == 'POST':
+        username = request.POST.get('username').strip()
+        password = request.POST.get('password').strip()
+        email    = request.POST.get('email')
 
-def rankings(request):
-    # calculate the global rankings
-    pass
+        if not (username and password and email):
+            return render(request, 'register.html', {'error': 'All fields required'})
 
+        if User.objects.filter(username=username).exists():
+            return render(request, 'register.html', {'error': 'Username taken'})
+        
+        if User.objects.filter(email=email).exists():
+            return render(request, 'register.html', {'error': 'Email already registered.'})
 
-def players(request):
-    if request.method=='POST':
-        answer=request.POST.get('answer')
+        user = User.objects.create_user(username=username, password=password, email=email)
+        Profile.objects.create(user=user)   # if you keep a separate Profile model
+        return redirect('profile')
 
-    return render(request,'players.html')
+    return render(request, 'register.html')
 
-def teams(request):
-    if request.method=='POST':
-        answer=request.POST.get('answer')
-    return render(request,'teams.html')
+def login_view(request):
+    if request.method == 'POST':
+        username = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+
+        if not username or not password:
+            messages.error(request, 'Username and password are required.')
+            return render(request, 'login.html')
+
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect('profile')
+        else:
+            messages.error(request, 'Invalid username or password.')
+
+    return render(request, 'login.html')
+def profile(request):
+    return render(request,'profile.html')
+
+def logout(request):
+    return render(request,'logout.html')

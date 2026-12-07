@@ -3,7 +3,7 @@ import requests
 import json
 import time
 from django.shortcuts import render
-# from core.models import Player,Team
+from core.models import Player,Team
 
 # urls to use 
 milestones="https://www.thesportsdb.com/api/v1/json/123/lookupmilestones.php?id=34161397"
@@ -25,7 +25,7 @@ for league in response:
 
 need=all_leagues[2]
 
-print("Need:",need)
+# print("Need:",need)
 # getting all the teams from the above leagues
 league_teams="https://www.thesportsdb.com/api/v1/json/123/lookup_all_teams.php"
 all_teams = []
@@ -37,8 +37,8 @@ r = requests.get(
 time.sleep(3)
 r.raise_for_status()
 teams = r.json().get("teams") or []
-for team in teams:
-    print(team['strTeam'])
+# for team in teams:
+#     print(team['strTeam'])
 
 # for team in all_teams:
 #     for key,value in team.items():
@@ -51,86 +51,84 @@ def current_players():
 def old_players():
     pass
 
-# def player_data(request):
+def player_data(request):
 
-#     # handling the search player data
-#     if request.method == 'POST':
+    # handling the search player data
+    if request.method == 'POST':
 
-#         player_name = request.POST.get('player_search', '').strip().title()
+        player_name = request.POST.get('player_search', '').strip().title()
 
-#         if not player_name:
-#             return render(request, 'index.html', {
-#                 'error': 'Please enter a player name.'
-#             })
+        if not player_name:
+            return render(request, 'index.html', {
+                'error': 'Please enter a player name.'
+            })
 
-#         url ='https://www.thesportsdb.com/api/v1/json/123/searchplayers.php'
+        url ='https://www.thesportsdb.com/api/v1/json/123/searchplayers.php'
 
-#         player_response = requests.get(
-#             url,
-#             params={'p': player_name},
-#             timeout=10
-#         )
+        player_response = requests.get(
+            url,
+            params={'p': player_name},
+            timeout=10
+        )
 
-#         player_response.raise_for_status()
-#         player_data = player_response.json()
+        player_response.raise_for_status()
+        player_data = player_response.json()
 
-#         # print(player_data)
-#         players = player_data.get('player')
-#         general_info = players[0]
+        # print(player_data)
+        players = player_data.get('player')
+        general_info = players[0]
 
-#         to_use_id=general_info.get('idPlayer')
+        to_use_id=general_info.get('idPlayer')
 
-#         # getting a players former teams 
-#         former_teams=[]
+        # getting a players former teams 
+        former_teams=[]
 
-#         former_teams_url=f"https://www.thesportsdb.com/api/v1/json/123/lookupformerteams.php?id={to_use_id}"
-#         teams_request=requests.get(former_teams_url)
-#         teams_data=teams_request.json().get('formerteams') or []
+        former_teams_url=f"https://www.thesportsdb.com/api/v1/json/123/lookupformerteams.php?id={to_use_id}"
+        teams_request=requests.get(former_teams_url)
+        teams_data=teams_request.json().get('formerteams') or []
 
-#         # print(teams_data)
+        # print(teams_data)
             
-
-
-#         if not players:
-#             return render(request, 'index.html', {
-#                 'error': 'Player not found.'
-#             })
+        if not players:
+            return render(request, 'index.html', {
+                'error': 'Player not found.'
+            })
 
         
-#         player, created = Player.objects.update_or_create(
-#             player_id=general_info.get('idPlayer'),
+        player, created = Player.objects.update_or_create(
+            player_id=general_info.get('idPlayer'),
 
-#             defaults={
-#                 'name': general_info.get('strPlayer') or '',
-#                 'nationality': general_info.get('strNationality') or '',
-#                 'photo': general_info.get('strCutout') or '',
-#             }
+            defaults={
+                'name': general_info.get('strPlayer') or '',
+                'nationality': general_info.get('strNationality') or '',
+                'photo': general_info.get('strCutout') or '',
+            }
             
-#         )
+        )
 
-#         # creating or updating teams
-#         for team_data in teams_data:
+        # creating or updating teams
+        for team_data in teams_data:
 
-#             if not team_data.get('idFormerTeam') or not team_data.get('strFormerTeam'):
-#                 continue
+            if not team_data.get('idFormerTeam') or not team_data.get('strFormerTeam'):
+                continue
 
-#             team, created = Team.objects.get_or_create(
-#                 team_id=team_data['idFormerTeam'],
-#                 defaults={
-#                     'name': team_data['strFormerTeam'],
-#                     'crest': team_data.get('strBadge') or ''
-#                 }
-#             )
+            team, created = Team.objects.get_or_create(
+                team_id=team_data['idFormerTeam'],
+                defaults={
+                    'name': team_data['strFormerTeam'],
+                    'crest': team_data.get('strBadge') or ''
+                }
+            )
 
-#         player.teams_played.add(team)
+        player.teams_played.add(team)
 
-#         message = 'Player added successfully!' if created else 'Player information updated!'
+        message = 'Player added successfully!' if created else 'Player information updated!'
 
-#         return render(request, 'index.html', {
-#             'player': player,
-#             'message': message
-#         })
+        return render(request, 'index.html', {
+            'player': player,
+            'message': message
+        })
 
-#     return render(request, 'index.html')
+    return render(request, 'index.html')
 
 

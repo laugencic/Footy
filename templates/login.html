@@ -3,4 +3,16 @@
 
 {% block body %}
     <h1>This is the login page</h1>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" placeholder="Username:"name="username"><br><br>
+        <input type="password" placeholder="Password:" name="password"><br><br>
+
+        <a href=""><i class="fa-brands fa-google"></i></a>
+        <a href="{% url 'register'%}">Register</a> <br><br>
+        <button type="submit">Sign in</button>
+
+    </form>
 {% endblock %}

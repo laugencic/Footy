@@ -3,6 +3,7 @@ from .models import Profile
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 # these will be where the user interactions are handled 
 
@@ -45,8 +46,11 @@ def login_view(request):
             messages.error(request, 'Invalid username or password.')
 
     return render(request, 'login.html')
+
+@login_required
 def profile(request):
-    return render(request,'profile.html')
+    profile=request.user.profile
+    return render(request,'profile.html',{'profile':profile})
 
 def logout(request):
     return render(request,'logout.html')

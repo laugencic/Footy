@@ -3,4 +3,19 @@
 
 {% block body %}
     <h1>This is the profile page</h1>
+
+    <div id="container">
+        <div id="edit_profile">
+            <form></form>
+        </div>
+        <div id="everything_profile">
+            {% if profile %}
+                <p>{{profile.user.username}}</p>
+
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="profile pic">
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
 {% endblock %}

@@ -1,6 +1,16 @@
 {% extends 'main.html'%}
 {% load static %}
 
+
 {% block body %}
     <h1>This is the teams page</h1>
+
+    {% if team %}
+        <div class="team">
+            <img src="{{ team.crest }}" width="120" height="120" alt="{{ team.name }}">
+            <p>{{ team.name }}</p>
+        </div>
+    {% else %}
+        <h1>No teams found</h1>
+    {% endif %}
 {% endblock %}

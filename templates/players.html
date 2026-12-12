@@ -8,11 +8,7 @@
         <h3>What is the player's name?</h3>
         <div id="container">
             {% if player %}
-                <!-- <h2>{{ player.name }}</h2>
-                <p>{{ player.nationality }}</p> -->
-                <p>{{player.player_id}}</p>
-                <img src="{{ player.photo }}" width="200">
-            
+                <img src="{{ player.photo }}" width="300" height="300" alt="{{ player.name }}">            
             {% else %}
                 <h1>No player found</h1>
             {% endif %}

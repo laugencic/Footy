@@ -14,7 +14,7 @@ from .models import Player,Team
 def home(request):
     return render(request,'home.html')
 
-def randomizer(request):
+def players(request):
     players=Player.objects.all()
 
     # converts the list of all players and selects one at ranmdom
@@ -27,6 +27,17 @@ def randomizer(request):
 
     return render(request,'players.html',{'player':player})
 
+def teams(request):
+    teams=Team.objects.all()
+    
+    if teams.exists():
+        team=random.choice(list(teams))
+
+    else:
+        team=None
+        print('No team found')
+
+    return render(request,'teams.html',{'team':team})
 
 def points_logic(request):
     # calculate how each point is awarded
@@ -35,19 +46,6 @@ def points_logic(request):
 def rankings(request):
     # calculate the global rankings
     pass
-
-
-def players(request):
-    if request.method=='POST':
-        answer=request.POST.get('answer')
-
-    return render(request,'players.html')
-
-def teams(request):
-    if request.method=='POST':
-        answer=request.POST.get('answer')
-    return render(request,'teams.html')
-
 
 def about(request):
     return render(request,'about.html')

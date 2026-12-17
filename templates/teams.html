@@ -1,16 +1,127 @@
-{% extends 'main.html'%}
+
+{% extends 'main.html' %}
 {% load static %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/teams.css' %}">
+{% endblock %}
 
 {% block body %}
-    <h1>This is the teams page</h1>
+
+<section class="teams-page">
+
+    <div class="teams-heading">
+        <span class="section-eyebrow">FOOTY / CLUB CHALLENGE</span>
+        <h1>How well do you know your <span>clubs?</span></h1>
+        <p>
+            Every club has a story. Put your football knowledge to the test
+            and see if you can identify the team behind the crest.
+        </p>
+    </div>
 
     {% if team %}
-        <div class="team">
-            <img src="{{ team.crest }}" width="120" height="120" alt="{{ team.name }}">
-            <p>{{ team.name }}</p>
+
+        <div class="team-quiz">
+
+            <div class="team-quiz-top">
+                <span class="quiz-label">IDENTIFY THE CLUB</span>
+                <span class="quiz-number">THE CLUB CHALLENGE</span>
+            </div>
+
+            <div class="team-crest-area">
+                <div class="crest-circle">
+                    <img src="{{ team.crest }}" alt="Football club crest">
+                </div>
+                <p>Can you recognise this crest?</p>
+            </div>
+
+            <form method="post" id="team_answer" class="team-answer-form">
+                {% csrf_token %}
+
+                <input type="hidden" name="team_id_submitted" value="{{ team.team_id }}">
+
+                <div class="team-input-grid">
+
+                    <div class="team-input-group">
+                        <label for="team-name">Club name</label>
+                        <input
+                            type="text"
+                            id="team-name"
+                            name="team_name"
+                            placeholder="Enter the club name"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="team-input-group">
+                        <label for="stadium">Home stadium</label>
+                        <input
+                            type="text"
+                            id="stadium"
+                            name="stadium"
+                            placeholder="Enter the stadium"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="team-input-group">
+                        <label for="country">Country</label>
+                        <input
+                            type="text"
+                            id="country"
+                            name="country"
+                            placeholder="Enter the country"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="team-input-group">
+                        <label for="year-formed">Year founded</label>
+                        <input
+                            type="number"
+                            id="year-formed"
+                            name="year_formed"
+                            placeholder="e.g. 1880"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="team-form-actions">
+                    <button type="submit" id="submit" class="team-submit-btn">
+                        Submit answers
+                    </button>
+
+                    <button type="button" id="next" class="team-next-btn">
+                        Next club
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+
+            </form>
+
         </div>
+
     {% else %}
-        <h1>No teams found</h1>
+
+        <div class="no-teams">
+            <span class="section-eyebrow">NOT AVAILABLE</span>
+            <h2>No teams found</h2>
+            <p>There are currently no teams available for this challenge.</p>
+        </div>
+
     {% endif %}
+
+    <div class="teams-bottom-note">
+        <span></span>
+        <p>CELEBRATING THE HISTORY AND IDENTITY OF FOOTBALL CLUBS</p>
+        <span></span>
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/teams.js' %}" defer></script>
 {% endblock %}

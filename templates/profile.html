@@ -1,21 +1,107 @@
-{% extends 'main.html'%}
+
+{% extends 'main.html' %}
 {% load static %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
 {% block body %}
-    <h1>This is the profile page</h1>
 
-    <div id="container">
-        <div id="edit_profile">
-            <form></form>
-        </div>
-        <div id="everything_profile">
-            {% if profile %}
-                <p>{{profile.user.username}}</p>
+<section class="profile-page">
 
-                {% if profile.profile_picture %}
-                    <img src="{{ profile.profile_picture.url }}" alt="profile pic">
-                {% endif %}
-            {% endif %}
-        </div>
+    <div class="profile-heading">
+        <span class="section-eyebrow">FOOTY / YOUR SPACE</span>
+        <h1>Your football <span>profile.</span></h1>
+        <p>Your space on Footy. Keep track of your identity and make it your own.</p>
     </div>
+
+    {% if profile %}
+
+        <div class="profile-layout">
+
+            <!-- Profile information -->
+
+            <div class="profile-card">
+
+                <div class="profile-card-heading">
+                    <span>YOUR PROFILE</span>
+                    <span class="profile-status">MEMBER</span>
+                </div>
+
+                <div class="profile-avatar">
+                    {% if profile.profile_picture %}
+                        <img src="{{ profile.profile_picture.url }}" alt="{{ profile.user.username }}'s profile picture">
+                    {% else %}
+                        <span>{{ profile.user.username|slice:":1"|upper }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="profile-identity">
+                    <h2>{{ profile.user.username }}</h2>
+                    <p>Footy member</p>
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <div class="profile-detail">
+                    <span>USERNAME</span>
+                    <p>{{ profile.user.username }}</p>
+                </div>
+
+                <div class="profile-detail">
+                    <span>EMAIL ADDRESS</span>
+                    <p>{{ profile.user.email|default:"Not provided" }}</p>
+                </div>
+
+                <div class="profile-detail">
+                    <span>MEMBER SINCE</span>
+                    <p>{{ profile.user.date_joined|date:"F Y" }}</p>
+                </div>
+
+            </div>
+
+            <!-- Profile editing area -->
+
+            <div class="profile-edit-card">
+
+                <div class="profile-edit-heading">
+                    <span class="section-eyebrow">ACCOUNT SETTINGS</span>
+                    <h2>Personal details</h2>
+                    <p>
+                        Manage your profile information and keep your account up to date.
+                    </p>
+                </div>
+
+                <div class="profile-edit-content">
+                    <div class="edit-icon">
+                        <span>✦</span>
+                    </div>
+
+                    <h3>Make your profile yours.</h3>
+
+                    <p>
+                        Your profile editing options will appear here.
+                        You can add your profile picture and other personal
+                        details once the editing form is connected.
+                    </p>
+
+                    {# Add your profile editing form here when it is ready. #}
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="profile-empty">
+            <h2>Profile unavailable</h2>
+            <p>We couldn't find your profile information.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
 {% endblock %}

@@ -1,32 +1,259 @@
+
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <meta name="description"
+          content="Footy - Explore football legends, discover teams and test your football knowledge.">
+
+    <title>{% block title %}Footy | The Beautiful Game{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
 </head>
+
 <body>
-    <nav>
-        <li><a href="{% url 'players'%}">Players</a></li>
-        <li><a href="{% url 'teams'%}">Teams</a></li>
-        <li><a href="{% url 'register'%}">Register</a></li>
-        <li><a href="{% url 'login'%}">Login</a></li>
-        <li><a href="{% url 'logout'%}">Logout</a></li>
-        <li><a href="{% url 'profile'%}">Profile</a></li>
-    </nav>
 
-    {% block body %}
-    {% endblock %}
+    <a href="#main-content" class="skip-link">
+        Skip to content
+    </a>
 
-    <div>
-        <footer>
-            <li><a href="{% url 'about'%}">About us</a></li>
-            <li><a href="">Contact Us</a></li>
-            <li><a href="{% url 'faq'%}">Faq</a></li>
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <nav class="main-nav">
+
+            <!-- BRAND -->
+
+            <a href="{% url 'players' %}" class="brand">
+
+                <span class="brand-mark">F.</span>
+
+                <span class="brand-name">
+                    FOOTY
+                    <small>THE BEAUTIFUL GAME</small>
+                </span>
+
+            </a>
 
 
-        </footer>
-    </div>
+            <!-- MOBILE MENU BUTTON -->
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="nav-links">
+
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <!-- NAVIGATION LINKS -->
+
+            <div class="nav-links" id="nav-links">
+
+                <a href="{% url 'players' %}"
+                   class="{% if request.resolver_match.url_name == 'players' %}active{% endif %}">
+                    Players
+                </a>
+
+                <a href="{% url 'teams' %}"
+                   class="{% if request.resolver_match.url_name == 'teams' %}active{% endif %}">
+                    Teams
+                </a>
+
+                <a href="{% url 'about' %}"
+                   class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                    About
+                </a>
+
+                <a href="{% url 'faq' %}"
+                   class="{% if request.resolver_match.url_name == 'faq' %}active{% endif %}">
+                    FAQ
+                </a>
+
+                <div class="nav-account">
+
+                    {% if user.is_authenticated %}
+
+                        <a href="{% url 'profile' %}"
+                           class="profile-link">
+                            Profile
+                        </a>
+
+                        <a href="{% url 'logout' %}"
+                           class="nav-cta">
+                            Logout <span>→</span>
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}"
+                           class="login-link">
+                            Login
+                        </a>
+
+                        <a href="{% url 'register' %}"
+                           class="nav-cta">
+                            Join Footy <span>→</span>
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main id="main-content">
+
+        {% block body %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <!-- FOOTER BRAND -->
+
+            <div class="footer-brand">
+
+                <a href="{% url 'players' %}" class="brand footer-logo">
+
+                    <span class="brand-mark">F.</span>
+
+                    <span class="brand-name">
+                        FOOTY
+                        <small>THE BEAUTIFUL GAME</small>
+                    </span>
+
+                </a>
+
+                <p>
+                    Football is more than a game. It's the players,
+                    the moments, the rivalries and the stories that
+                    bring generations together.
+                </p>
+
+                <p class="footer-tagline">
+                    BUILT FOR THE LOVE OF FOOTBALL.
+                </p>
+
+            </div>
+
+
+            <!-- EXPLORE -->
+
+            <div class="footer-column">
+
+                <h4>EXPLORE</h4>
+
+                <a href="{% url 'players' %}">Players</a>
+
+                <a href="{% url 'teams' %}">Teams</a>
+
+                <a href="{% url 'about' %}">About Footy</a>
+
+            </div>
+
+
+            <!-- SUPPORT -->
+
+            <div class="footer-column">
+
+                <h4>SUPPORT</h4>
+
+                <a href="{% url 'faq' %}">Frequently Asked Questions</a>
+
+                <a href="#footer-contact">Contact</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}">My Profile</a>
+                {% else %}
+                    <a href="{% url 'register' %}">Create an Account</a>
+                {% endif %}
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-column footer-contact"
+                 id="footer-contact">
+
+                <h4>GET IN TOUCH</h4>
+
+                <p>
+                    Have a question, suggestion or feedback?
+                    We'd love to hear from you.
+                </p>
+
+                <a href="{% url 'faq' %}" class="footer-contact-link">
+                    FIND ANSWERS <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="footer-bottom">
+
+            <span>
+                © {% now "Y" %} FOOTY. ALL RIGHTS RESERVED.
+            </span>
+
+            <span>
+                MADE FOR FOOTBALL LOVERS.
+            </span>
+
+            <a href="#main-content">
+                BACK TO TOP ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MAIN JAVASCRIPT -->
+
+    <script src="{% static 'js/main.js' %}" defer></script>
+
+    {% block extra_js %}{% endblock %}
+
 </body>
 </html>

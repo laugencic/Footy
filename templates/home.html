@@ -1,6 +1,430 @@
-{% extends 'main.html'%}
+{% extends 'main.html' %}
 {% load static %}
 
-{% block body%}
-    <h1>This is the home page</h1>
+{% block body %}
+
+<!-- FOOTY INTRODUCTION -->
+
+<section class="footy-introduction">
+
+    <div class="intro-topline">
+        <span>FOOTY / ABOUT US</span>
+        <span>THE BEAUTIFUL GAME, REIMAGINED.</span>
+    </div>
+
+    <div class="intro-content">
+
+        <div class="intro-main">
+
+            <span class="eyebrow">
+                WELCOME TO FOOTY
+            </span>
+
+            <h1>
+                More than a game.
+                <span>A knowledge of the game.</span>
+            </h1>
+
+            <p>
+                Football is built on unforgettable players,
+                iconic moments and stories that span generations.
+                Footy brings all of that together in one place.
+            </p>
+
+            <p>
+                Test your knowledge, recognise legendary faces
+                and explore the players and teams that have
+                shaped the beautiful game.
+            </p>
+
+            <div class="intro-actions">
+
+                <a href="{% url 'players' %}" class="intro-primary">
+                    EXPLORE FOOTY <span>→</span>
+                </a>
+
+                <a href="{% url 'teams' %}" class="intro-secondary">
+                    DISCOVER TEAMS
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="intro-visual">
+
+            <div class="football-orbit">
+                <div class="orbit-ring orbit-one"></div>
+                <div class="orbit-ring orbit-two"></div>
+
+                <div class="football-symbol">
+                    <svg viewBox="0 0 100 100"
+                         xmlns="http://www.w3.org/2000/svg"
+                         fill="none">
+
+                        <circle cx="50" cy="50" r="39"
+                                stroke="#A18D73"
+                                stroke-width="1.2"/>
+
+                        <path d="M50 32 L65 43 L59 61
+                                 L41 61 L35 43 Z"
+                              stroke="#A18D73"
+                              stroke-width="1.2"/>
+
+                        <path d="M50 32 L50 11
+                                 M65 43 L84 36
+                                 M59 61 L70 81
+                                 M41 61 L30 81
+                                 M35 43 L16 36"
+                              stroke="#A18D73"
+                              stroke-width="1.2"/>
+
+                    </svg>
+                </div>
+
+            </div>
+
+            <span class="visual-caption">
+                THE LOVE OF THE GAME / EST. FOOTY
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="intro-bottomline">
+        <span>PLAYERS. TEAMS. HISTORY.</span>
+        <span>BUILT FOR FOOTBALL LOVERS.</span>
+    </div>
+
+</section>
+
+
+<section class="home-hero">
+<link rel="stylesheet" href="{% static 'css/home.css'%}">
+    <div class="hero-slides">
+
+        <!-- 01 MESSI -->
+        <div class="hero-slide active">
+            <img src="{% static 'media/players/messi.webp' %}" alt="Lionel Messi">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 001</span>
+                <h1>Lionel Messi</h1>
+                <p>Eight Ballon d'Ors. A World Cup. A legacy that transcends generations.</p>
+                <a href="{% url 'players' %}" class="hero-button">DISCOVER THE GAME →</a>
+            </div>
+        </div>
+
+
+        <!-- 02 RONALDO -->
+        <div class="hero-slide">
+            <img src="{% static 'media/players/ronaldo.webp' %}" alt="Cristiano Ronaldo">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 002</span>
+                <h1>Cristiano Ronaldo</h1>
+                <p>Relentless ambition. Extraordinary records. An unmatched hunger for greatness.</p>
+                <a href="{% url 'players' %}" class="hero-button">DISCOVER THE GAME →</a>
+            </div>
+        </div>
+
+
+        <!-- 03 BUFFON -->
+        <div class="hero-slide">
+            <img src="{% static 'media/players/buffon.webp' %}" alt="Gianluigi Buffon">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 003</span>
+                <h1>Gianluigi Buffon</h1>
+                <p>A guardian between the posts. Longevity, leadership and legendary saves.</p>
+                <a href="{% url 'players' %}" class="hero-button">DISCOVER THE GAME →</a>
+            </div>
+        </div>
+
+
+
+        <!-- 04 KEVIN DE BRUYNE -->
+        <div class="hero-slide">
+            <img src="{% static 'media/players/kdb.webp' %}"
+                alt="Kevin De Bruyne">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 004</span>
+                <h1>Kevin De Bruyne</h1>
+                <p>Vision, precision and extraordinary creativity. A midfielder who sees what others cannot.</p>
+                <a href="{% url 'players' %}" class="hero-button">
+                    DISCOVER THE GAME →
+                </a>
+            </div>
+        </div>
+
+
+
+        <!-- 05 GERD MULLER -->
+        <div class="hero-slide">
+            <img src="{% static 'media/players/gerd.webp' %}" alt="Gerd Muller">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 005</span>
+                <h1>Gerd Müller</h1>
+                <p>The legendary goal machine. Few have ever mastered the penalty box like him.</p>
+                <a href="{% url 'players' %}" class="hero-button">DISCOVER THE GAME →</a>
+            </div>
+        </div>
+
+
+        <!-- 06 INIESTA -->
+        <div class="hero-slide">
+            <img src="{% static 'media/players/iniesta.webp' %}" alt="Andres Iniesta">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 006</span>
+                <h1>Andrés Iniesta</h1>
+                <p>Quiet brilliance. Magical touches. A moment that made an entire nation dream.</p>
+                <a href="{% url 'players' %}" class="hero-button">DISCOVER THE GAME →</a>
+            </div>
+        </div>
+
+
+        <!-- 07 LEWANDOWSKI -->
+        <div class="hero-slide">
+            <img src="{% static 'media/players/lewandoski.webp' %}" alt="Robert Lewandowski">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 007</span>
+                <h1>Robert Lewandowski</h1>
+                <p>Precision, movement and an extraordinary instinct for finding the net.</p>
+                <a href="{% url 'players' %}" class="hero-button">DISCOVER THE GAME →</a>
+            </div>
+        </div>
+
+
+        <!-- 08 PUSKAS -->
+        <div class="hero-slide">
+            <img src="{% static 'media/players/puskas.webp' %}" alt="Ferenc Puskas">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 008</span>
+                <h1>Ferenc Puskás</h1>
+                <p>A Hungarian footballing genius whose left foot became part of football folklore.</p>
+                <a href="{% url 'players' %}" class="hero-button">DISCOVER THE GAME →</a>
+            </div>
+        </div>
+
+
+        <!-- 09 RIBERY -->
+        <div class="hero-slide">
+            <img src="{% static 'media/players/ribery.webp' %}" alt="Franck Ribery">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 009</span>
+                <h1>Franck Ribéry</h1>
+                <p>Fearless dribbling, relentless energy and a career full of unforgettable moments.</p>
+                <a href="{% url 'players' %}" class="hero-button">DISCOVER THE GAME →</a>
+            </div>
+        </div>
+
+
+        <!-- 10 ZIDANE -->
+        <div class="hero-slide">
+            <img src="{% static 'media/players/zidane.webp' %}" alt="Zinedine Zidane">
+
+            <div class="slide-overlay"></div>
+
+            <div class="slide-content">
+                <span class="eyebrow">THE ICONS / 010</span>
+                <h1>Zinedine Zidane</h1>
+                <p>Elegance in motion. A footballing artist who made the extraordinary look effortless.</p>
+                <a href="{% url 'players' %}" class="hero-button">DISCOVER THE GAME →</a>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SLIDESHOW CONTROLS -->
+
+    <div class="hero-controls">
+
+        <button type="button" id="previous-slide"
+                aria-label="Previous player">←</button>
+
+        <div class="slide-indicators" id="slide-indicators">
+            {% for i in "1234567890" %}
+                <button
+                    type="button"
+                    class="{% if forloop.first %}active{% endif %}"
+                    aria-label="Slide {{ forloop.counter }}">
+                </button>
+            {% endfor %}
+        </div>
+
+        <button type="button" id="next-slide"
+                aria-label="Next player">→</button>
+
+    </div>
+
+
+    <div class="hero-counter">
+        <span id="current-slide">01</span>
+        <span>/</span>
+        <span>10</span>
+    </div>
+
+</section>
+
+<section class="featured-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">THE FOOTBALL COLLECTION</span>
+            <h2>Players worth remembering.</h2>
+        </div>
+
+        <a href="{% url 'players' %}" class="text-link">
+            EXPLORE PLAYERS →
+        </a>
+    </div>
+
+
+    <div class="featured-grid">
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/messi.webp' %}" alt="Lionel Messi">
+            </div>
+            <div class="featured-caption">
+                <span>001 / ARGENTINA</span>
+                <h3>Lionel Messi</h3>
+            </div>
+        </div>
+
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/ronaldo.webp' %}" alt="Cristiano Ronaldo">
+            </div>
+            <div class="featured-caption">
+                <span>002 / PORTUGAL</span>
+                <h3>Cristiano Ronaldo</h3>
+            </div>
+        </div>
+
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/buffon.webp' %}" alt="Gianluigi Buffon">
+            </div>
+            <div class="featured-caption">
+                <span>003 / ITALY</span>
+                <h3>Gianluigi Buffon</h3>
+            </div>
+        </div>
+
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/kdb.webp' %}"
+                    alt="Kevin De Bruyne">
+            </div>
+
+            <div class="featured-caption">
+                <span>004 / BELGIUM</span>
+                <h3>Kevin De Bruyne</h3>
+            </div>
+        </div>
+
+
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/gerd.webp' %}" alt="Gerd Muller">
+            </div>
+            <div class="featured-caption">
+                <span>005 / GERMANY</span>
+                <h3>Gerd Müller</h3>
+            </div>
+        </div>
+
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/iniesta.webp' %}" alt="Andres Iniesta">
+            </div>
+            <div class="featured-caption">
+                <span>006 / SPAIN</span>
+                <h3>Andrés Iniesta</h3>
+            </div>
+        </div>
+
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/lewandoski.webp' %}" alt="Robert Lewandowski">
+            </div>
+            <div class="featured-caption">
+                <span>007 / POLAND</span>
+                <h3>Robert Lewandowski</h3>
+            </div>
+        </div>
+
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/puskas.webp' %}" alt="Ferenc Puskas">
+            </div>
+            <div class="featured-caption">
+                <span>008 / HUNGARY</span>
+                <h3>Ferenc Puskás</h3>
+            </div>
+        </div>
+
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/ribery.webp' %}" alt="Franck Ribery">
+            </div>
+            <div class="featured-caption">
+                <span>009 / FRANCE</span>
+                <h3>Franck Ribéry</h3>
+            </div>
+        </div>
+
+
+        <div class="featured-card">
+            <div class="featured-image">
+                <img src="{% static 'media/players/zidane.webp' %}" alt="Zinedine Zidane">
+            </div>
+            <div class="featured-caption">
+                <span>010 / FRANCE</span>
+                <h3>Zinedine Zidane</h3>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<script src="{% static 'js/home.js' %}" defer></script>
+
 {% endblock %}

@@ -1,33 +1,107 @@
-{% extends 'main.html' %}
+{% extends 'main.html'%}
 {% load static %}
 
-
 {% block body %}
-    <script src="{% static 'js/players.js'%}"></script>
-    <body>
-        <h3>What is the player's name?</h3>
-        <div id="container">
-            {% if player %}
-                <img src="{{ player.photo }}" width="300" height="300" alt="{{ player.name }}">            
-            {% else %}
-                <h1>No player found</h1>
-            {% endif %}
+<link rel="stylesheet" href="{% static 'css/players.css'%}">
+<script src="{% static 'js/players.js'%}"></script>
+<section class="players-page">
+
+    <div class="quiz-heading">
+        <span class="eyebrow">FOOTY / PLAYER CHALLENGE</span>
+        <h1>Know your <span>football.</span></h1>
+        <p>Every player has a story. Can you recognise them?</p>
+    </div>
+
+    <div class="quiz-layout">
+
+        <div class="player-display">
+
+            <div class="image-label">
+                <span>WHO'S THE PLAYER?</span>
+                <span class="image-indicator">IDENTIFY</span>
+            </div>
+
+            <div id="container" class="player-image-frame">
+
+                {% if player %}
+                    <img
+                        src="{{ player.photo }}"
+                        alt="Guess the football player"
+                        class="quiz-player-image"
+                    >
+                {% else %}
+                    <div class="empty-player">
+                        <span>NO PLAYER AVAILABLE</span>
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="image-caption">
+                <span>THE BEAUTIFUL GAME</span>
+                <span>FOOTY PLAYER QUIZ</span>
+            </div>
 
         </div>
 
-        <form method="post" id="player_answer">
-            {% csrf_token %}
-            <input type="text"placeholder='Player Name:' name="player_answer" id="answer"><br><br>
+        <div class="quiz-controls">
 
-            {% if player %}
-                <input type="text" hidden value="{{ player_id}}" name="player_id_submitted">
-            {% endif %}
+            <div class="quiz-instructions">
+                <span class="eyebrow">YOUR CHALLENGE</span>
+                <h2>What is the player's name?</h2>
+                <p>Take a good look at the photograph and enter your answer below.</p>
+            </div>
 
-            <button type="submit" id="submit" name="answer">Submit</button>
-            <button type="button" id="next" name="action">Next</button>
-        </form>
+            <form method="post" id="player_answer">
 
-    </body> <br><br>
+                {% csrf_token %}
+
+                <label for="answer">PLAYER NAME</label>
+
+                <input
+                    type="text"
+                    placeholder="Enter player's full name..."
+                    name="player_answer"
+                    id="answer"
+                    autocomplete="off"
+                    required
+                >
+
+                {% if player %}
+                    <input
+                        type="hidden"
+                        value="{{ player_id }}"
+                        name="player_id_submitted"
+                    >
+                {% endif %}
+
+                <div class="quiz-buttons">
+
+                    <button type="submit" id="submit" name="answer">
+                        SUBMIT ANSWER
+                        <span>→</span>
+                    </button>
+
+                    <button type="button" id="next" name="action">
+                        NEXT PLAYER
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="feedback" class="answer-feedback" aria-live="polite">
+            </div>
+
+            <div class="quiz-note">
+                <span class="note-dot"></span>
+                TRUST YOUR FOOTBALL KNOWLEDGE
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 {% endblock %}
-</html>

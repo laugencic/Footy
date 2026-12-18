@@ -1,5 +1,6 @@
 from pathlib import Path
 from decouple import config
+import dj_database_url
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -65,16 +66,14 @@ WSGI_APPLICATION = 'Footy.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'footy_db',
-        'USER': 'postgres',
-        'PASSWORD':config('footy_db'),
-        'HOST': 'localhost',  # or your database host
-        'PORT': '5432',       # default PostgreSQL port
-    }
-}   
+    'default': dj_database_url.config(
+        default=config('DATABASE_URL', default=''),
+        conn_max_age=600
+    )
+}  
 
 
 # Password validation

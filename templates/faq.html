@@ -1,6 +1,355 @@
-{% extends 'main.html'%}
+
+{% extends 'main.html' %}
 {% load static %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/faq.css' %}">
+{% endblock %}
+
 {% block body %}
-    <h1>This is the faq page</h1>
+
+<section class="faq-page">
+
+    <!-- Header -->
+    <div class="faq-hero">
+        <span class="section-eyebrow">FOOTY / HELP CENTRE</span>
+
+        <h1>
+            Frequently asked<br>
+            <span>questions.</span>
+        </h1>
+
+        <p>
+            Everything you need to know about Footy and how
+            to get the most out of your football challenges.
+        </p>
+
+        <div class="faq-hero-bottom">
+            <span>GOT A QUESTION?</span>
+            <span>WE'VE GOT ANSWERS.</span>
+        </div>
+    </div>
+
+    <!-- FAQ Content -->
+    <div class="faq-content">
+
+        <!-- General -->
+        <div class="faq-category">
+
+            <div class="faq-category-heading">
+                <span>01</span>
+                <h2>General</h2>
+            </div>
+
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>What is Footy?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Footy is a football trivia platform where
+                            users can test their knowledge of football
+                            players and clubs through interactive quizzes.
+                            It is designed for football fans who enjoy
+                            learning more about the game while having fun.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Who is Footy for?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Footy is for anyone who enjoys football.
+                            Whether you are a casual supporter or someone
+                            who follows the game closely, the challenges
+                            give you an opportunity to test your knowledge.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is Footy free to use?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            The current Footy quiz experience is free to
+                            access. You can explore the available challenges
+                            without purchasing a subscription.
+                        </p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <!-- Gameplay -->
+        <div class="faq-category">
+
+            <div class="faq-category-heading">
+                <span>02</span>
+                <h2>Gameplay</h2>
+            </div>
+
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>How does the Player Challenge work?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            You are shown a photograph of a footballer
+                            and asked to identify the player by entering
+                            their name. Submit your answer to see whether
+                            it is correct, then move on to another player.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How does the Club Challenge work?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            You are shown a football club's crest and
+                            challenged to identify the club. Depending
+                            on the available information, you may also
+                            be asked to identify its home stadium,
+                            country and year of foundation.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I skip a question?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. Use the Next button to move to another
+                            player or club without submitting your current
+                            answers.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Does capitalisation matter when entering names?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            No. Answers are checked without distinguishing
+                            between uppercase and lowercase letters.
+                            For player and club names, recognised individual
+                            words may also be accepted.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What happens if my answer is incorrect?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            You will receive feedback indicating whether
+                            your answer was correct or incorrect. You can
+                            then move on to the next challenge.
+                        </p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <!-- Information -->
+        <div class="faq-category">
+
+            <div class="faq-category-heading">
+                <span>03</span>
+                <h2>Football information</h2>
+            </div>
+
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>Where does the football information come from?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Footy uses football-related data and images
+                            obtained through external football data sources.
+                            The information is stored and organised to
+                            support the quizzes.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Will I find players from different leagues?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Footy's aim is to cover players and clubs
+                            from different football leagues and regions.
+                            The selection available depends on the
+                            football data currently stored on the platform.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What if some information is missing or incorrect?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Football databases can occasionally contain
+                            incomplete or outdated information. If you
+                            notice an error, it is worth bringing it to
+                            the attention of the platform administrator
+                            so that it can be reviewed.
+                        </p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+
+        <!-- Scoring -->
+        <div class="faq-category">
+
+            <div class="faq-category-heading">
+                <span>04</span>
+                <h2>Points and scoring</h2>
+            </div>
+
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>How are points awarded in the Player Challenge?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Points are awarded according to how accurately
+                            you identify a player:
+                        </p>
+
+                        <ul>
+                            <li>Full official name: 10 base points.</li>
+                            <li>Correct first name only: 6 base points.</li>
+                            <li>Correct last name only: 6 base points.</li>
+                            <li>Another recognised individual name component:
+                                6 base points.</li>
+                            <li>Incorrect answer: 0 points.</li>
+                        </ul>
+
+                        <p>
+                            Your final points may also be adjusted according
+                            to the difficulty of the player's league.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How are points awarded in the Club Challenge?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            The Club Challenge awards points for each
+                            correctly answered field:
+                        </p>
+
+                        <ul>
+                            <li>Club name: 10 base points.</li>
+                            <li>Year founded: 8 base points.</li>
+                            <li>Home stadium: 6 base points.</li>
+                            <li>Country: 4 base points.</li>
+                        </ul>
+
+                        <p>
+                            A complete set of correct answers earns
+                            28 base points before the league difficulty
+                            multiplier is applied.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Do I get partial points for an incomplete name?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. In the Player Challenge, providing a
+                            recognised first name, last name or another
+                            individual component of the player's official
+                            name earns partial points.
+                        </p>
+
+                        <p>
+                            In the Club Challenge, a recognised part of
+                            the official club name can also earn partial
+                            points. The full official club name earns
+                            the maximum available points.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Do different leagues have different point values?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. Footy uses league difficulty multipliers
+                            to adjust the base points awarded for players
+                            and clubs.
+                        </p>
+
+                        <ul>
+                            <li>Very familiar leagues: 1.0x.</li>
+                            <li>Moderate difficulty: 1.2x.</li>
+                            <li>Less familiar leagues: 1.4x.</li>
+                            <li>More obscure leagues: 1.6x.</li>
+                        </ul>
+
+                        <p>
+                            This means that identifying a player or club
+                            from a less familiar league can earn more
+                            points than identifying one from a more
+                            familiar league.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Do incorrect or skipped answers earn points?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            No. Incorrect answers and skipped questions
+                            earn zero points. Points are awarded only
+                            for correct answers.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I earn points for answering only some of the club questions?</summary>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. Each field is scored independently.
+                            You earn the points assigned to each correct
+                            answer, even if your other answers are
+                            incorrect or left blank.
+                        </p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Closing -->
+    <div class="faq-contact">
+        <span class="section-eyebrow">STILL CURIOUS?</span>
+
+        <h2>Keep exploring the game.</h2>
+
+        <p>
+            The best way to understand Footy is to take on a challenge
+            and put your football knowledge to the test.
+        </p>
+
+        <a href="{% url 'players' %}">
+            Start playing <span>→</span>
+        </a>
+    </div>
+
+</section>
+
 {% endblock %}

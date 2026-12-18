@@ -301,3 +301,57 @@
         letter-spacing: 1px;
     }
 }
+
+
+
+.quiz-result {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.quiz-result.success {
+    background: #edf4ed;
+    color: #356b40;
+}
+
+.quiz-result.error {
+    background: #f8eeee;
+    color: #9a4141;
+}
+
+.answer-breakdown {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--footy-surface);
+    border: 1px solid var(--footy-border);
+    border-radius: 8px;
+}
+
+.answer-breakdown h3 {
+    margin: 0 0 16px;
+    font-size: 15px;
+}
+
+.feedback-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--footy-border);
+    font-size: 13px;
+}
+
+.feedback-item:last-child {
+    border-bottom: none;
+}
+
+.correct {
+    color: #438052;
+}
+
+.incorrect {
+    color: #a64d4d;
+}

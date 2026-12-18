@@ -100,17 +100,47 @@
 
             </form>
 
-        </div>
+            {% if success %}
+                <div class="quiz-result success">
+                    {{ success }}
+                </div>
+            {% endif %}
 
-    {% else %}
+            {% if error %}
+                <div class="quiz-result error">
+                    {{ error }}
+                </div>
+            {% endif %}
 
-        <div class="no-teams">
-            <span class="section-eyebrow">NOT AVAILABLE</span>
-            <h2>No teams found</h2>
-            <p>There are currently no teams available for this challenge.</p>
-        </div>
+            {% if feedback %}
+                <div class="answer-breakdown">
+                    <h3>Your results</h3>
 
-    {% endif %}
+                    {% for item in feedback %}
+                        <div class="feedback-item">
+                            <span>{{ item.label }}</span>
+
+                            {% if item.correct %}
+                                <span class="correct">{{ item.message }}</span>
+                            {% else %}
+                                <span class="incorrect">{{ item.message }}</span>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+                    </div>
+
+            {% else %}
+
+                <div class="no-teams">
+                    <span class="section-eyebrow">NOT AVAILABLE</span>
+                    <h2>No teams found</h2>
+                    <p>There are currently no teams available for this challenge.</p>
+                </div>
+
+            {% endif %}
 
     <div class="teams-bottom-note">
         <span></span>

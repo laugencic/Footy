@@ -1,6 +1,158 @@
-{% extends 'main.html'%}
+
+{% extends 'main.html' %}
 {% load static %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
 {% block body %}
-    <h1>This is the about page</h1>
+
+<section class="about-page">
+
+    <!-- Hero -->
+    <div class="about-hero">
+        <span class="section-eyebrow">FOOTY / OUR STORY</span>
+
+        <h1>
+            More than just<br>
+            <span>a game.</span>
+        </h1>
+
+        <p>
+            A place for football knowledge, curiosity and the stories
+            behind the beautiful game.
+        </p>
+
+        <div class="about-hero-line">
+            <span>EST. FOR THE LOVE OF FOOTBALL</span>
+            <span>01 — OUR STORY</span>
+        </div>
+    </div>
+
+    <!-- Introduction -->
+    <section class="about-intro">
+        <div class="about-section-label">
+            <span>01</span>
+            <p>WHO WE ARE</p>
+        </div>
+
+        <div class="about-intro-content">
+            <h2>
+                Football is not just about watching.
+                It's about <span>knowing.</span>
+            </h2>
+
+            <p>
+                Footy is a football trivia platform built for people who
+                enjoy the game beyond the ninety minutes. From legendary
+                players to iconic clubs, football is full of details,
+                histories and stories worth knowing.
+            </p>
+
+            <p>
+                We created Footy to turn that knowledge into an enjoyable
+                challenge. Whether you follow the biggest leagues or
+                appreciate the history of clubs and players around the
+                world, there is always something new to discover.
+            </p>
+        </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="about-mission">
+        <div class="mission-content">
+            <span class="section-eyebrow">02 / OUR PURPOSE</span>
+
+            <h2>
+                Making football knowledge
+                <span>more engaging.</span>
+            </h2>
+
+            <p>
+                Our goal is simple: create an accessible and enjoyable
+                way for football fans to test what they know, challenge
+                themselves and learn more about the game.
+            </p>
+        </div>
+
+        <div class="mission-mark">
+            <span>F</span>
+            <p>FOOTY</p>
+        </div>
+    </section>
+
+    <!-- Challenges -->
+    <section class="about-challenges">
+
+        <div class="about-section-heading">
+            <span class="section-eyebrow">03 / EXPLORE FOOTY</span>
+            <h2>Put your knowledge to the test.</h2>
+            <p>
+                Different challenges. One shared passion for football.
+            </p>
+        </div>
+
+        <div class="challenge-grid">
+
+            <article class="challenge-card">
+                <span class="challenge-number">01</span>
+
+                <div class="challenge-icon">P</div>
+
+                <h3>Player Challenge</h3>
+
+                <p>
+                    Recognise footballers from their photographs.
+                    Test your knowledge of players from different
+                    generations and backgrounds.
+                </p>
+
+                <a href="{% url 'players' %}">
+                    Explore players <span>→</span>
+                </a>
+            </article>
+
+            <article class="challenge-card">
+                <span class="challenge-number">02</span>
+
+                <div class="challenge-icon">C</div>
+
+                <h3>Club Challenge</h3>
+
+                <p>
+                    Identify football clubs through their crests
+                    and test how much you know about their identity,
+                    stadiums and history.
+                </p>
+
+                <a href="{% url 'teams' %}">
+                    Explore clubs <span>→</span>
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="about-closing">
+        <span class="section-eyebrow">04 / THE BEAUTIFUL GAME</span>
+
+        <h2>
+            How well do<br>
+            <span>you know football?</span>
+        </h2>
+
+        <p>
+            Every player has a story. Every club has a history.
+            How much do you know?
+        </p>
+
+        <a href="{% url 'players' %}" class="about-cta">
+            Take the challenge <span>→</span>
+        </a>
+    </section>
+
+</section>
+
 {% endblock %}

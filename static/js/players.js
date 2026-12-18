@@ -1,39 +1,24 @@
+
 document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("player_answer");
-    const answerInput = document.getElementById("answer");
+
     const nextBtn = document.getElementById("next");
-    const playerIdInput = form.querySelector('input[name="player_id_submitted"]');
+    const playerIdInput = document.querySelector(
+        'input[name="player_id_submitted"]'
+    );
 
-    // ---------- submit the guess ----------
-    form.addEventListener("submit", (e) => {
-        // let the browser do the normal POST — the view needs CSRF + player_id.
-        // Only guard against empty submissions.
-        if (!answerInput.value.trim()) {
-            e.preventDefault();
-            answerInput.focus();
-            return;
+    if (!nextBtn) return;
+
+    nextBtn.addEventListener("click", () => {
+
+        const url = new URL(window.location.href);
+
+        if (playerIdInput) {
+            url.searchParams.set("exclude", playerIdInput.value);
         }
-        // optional: disable the submit button so double-clicks don't double-post
-        const submitBtn = document.getElementById("submit");
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Checking...";
+
+        // Navigate to a fresh GET request
+        window.location.assign(url.toString());
+
     });
 
-    // ---------- "Next" button ----------
-    if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-            // Ask the server for a new random player.
-            // Easiest: reload the page — the view already picks a random player
-            // on every GET, so a plain reload gives you the next one.
-            window.location.reload();
-        });
-    }
-
-    // ---------- nice-to-have: Enter key from the input ----------
-    answerInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-            e.preventDefault();          // don't double-submit via implicit form submission
-            form.requestSubmit();        // fires the submit handler above
-        }
-    });
 });

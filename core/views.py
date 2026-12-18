@@ -14,18 +14,7 @@ from .models import Player,Team
 def home(request):
     return render(request,'home.html')
 
-def players(request):
-    players=Player.objects.all()
 
-    # converts the list of all players and selects one at ranmdom
-    if players.exists():
-        player=random.choice(list(players))
-
-    else:
-        player=None
-        print('No player found')
-
-    return render(request,'players.html',{'player':player})
 
 def teams(request):
     teams=Team.objects.all()

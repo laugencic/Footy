@@ -1,9 +1,17 @@
 {% extends 'main.html'%}
 {% load static %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/players.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/players.js' %}" defer></script>
+{% endblock %}
+
+
 {% block body %}
-<link rel="stylesheet" href="{% static 'css/players.css'%}">
-<script src="{% static 'js/players.js'%}"></script>
+
 <section class="players-page">
 
     <div class="quiz-heading">
@@ -52,15 +60,27 @@
                 <p>Take a good look at the photograph and enter your answer below.</p>
             </div>
 
+            <div id="error">
+                {% if error %}
+                    <p>{{error}}</p>
+                {% endif %}
+
+                {% if success %}
+                    <p>{{success}}</p>
+                {% endif %}
+            </div>
+
             <form method="post" id="player_answer">
 
                 {% csrf_token %}
+
+                <input type="hidden" name="action" value="submit">
 
                 <label for="answer">PLAYER NAME</label>
 
                 <input
                     type="text"
-                    placeholder="Enter player's full name..."
+                    placeholder="Enter player's name..."
                     name="player_answer"
                     id="answer"
                     autocomplete="off"
@@ -70,25 +90,26 @@
                 {% if player %}
                     <input
                         type="hidden"
-                        value="{{ player_id }}"
+                        value="{{ player.player_id }}"
                         name="player_id_submitted"
                     >
                 {% endif %}
 
                 <div class="quiz-buttons">
 
-                    <button type="submit" id="submit" name="answer">
-                        SUBMIT ANSWER
-                        <span>→</span>
+                    <button type="submit" id="submit">
+                        Submit
                     </button>
 
-                    <button type="button" id="next" name="action">
-                        NEXT PLAYER
+                    <button type="button" id="next">
+                        Next
                     </button>
 
                 </div>
 
             </form>
+
+
 
             <div id="feedback" class="answer-feedback" aria-live="polite">
             </div>

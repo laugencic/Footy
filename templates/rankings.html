@@ -1,0 +1,186 @@
+
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/rankings.css' %}">
+{% endblock %}
+
+{% block body %}
+
+<section class="rankings-page">
+
+    <div class="rankings-heading">
+        <span class="rankings-eyebrow">FOOTY / THE LEADERBOARD</span>
+        <h1>Earn your place <span>among the best.</span></h1>
+        <p>
+            Every answer counts. Every point matters.
+            See who's leading the Footy community.
+        </p>
+    </div>
+
+    <!-- TOP THREE -->
+
+    <div class="podium-section">
+
+        <div class="podium-heading">
+            <span>THE LEADING PLAYERS</span>
+            <span>TOP THREE</span>
+        </div>
+
+        {% if top_players %}
+
+        <div class="podium">
+
+            {% for entry in top_players %}
+
+            <div class="podium-player rank-{{ entry.position }}">
+
+                <div class="podium-medal">
+                    {% if entry.position == 1 %}
+                        <i class="fa-solid fa-trophy"></i>
+                    {% elif entry.position == 2 %}
+                        <i class="fa-solid fa-medal"></i>
+                    {% else %}
+                        <i class="fa-solid fa-medal"></i>
+                    {% endif %}
+                </div>
+
+                <div class="podium-avatar">
+                    {% if entry.profile.profile_picture %}
+                        <img
+                            src="{{ entry.profile.profile_picture.url }}"
+                            alt="{{ entry.profile.user.username }}"
+                        >
+                    {% else %}
+                        <i class="fa-solid fa-circle-user"></i>
+                    {% endif %}
+                </div>
+
+                <span class="podium-position">
+                    {% if entry.position == 1 %}
+                        01 / FIRST
+                    {% elif entry.position == 2 %}
+                        02 / SECOND
+                    {% else %}
+                        03 / THIRD
+                    {% endif %}
+                </span>
+
+                <h2>{{ entry.profile.user.username }}</h2>
+
+                <div class="podium-points">
+                    {{ entry.profile.points }}
+                    <span>PTS</span>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+            <div class="empty-leaderboard">
+                <i class="fa-solid fa-ranking-star"></i>
+                <h2>The leaderboard is waiting.</h2>
+                <p>Be among the first players to earn points.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- FULL LEADERBOARD -->
+
+    <div class="leaderboard-section">
+
+        <div class="leaderboard-heading">
+            <div>
+                <span class="rankings-eyebrow">THE COMMUNITY</span>
+                <h2>Player rankings</h2>
+            </div>
+
+            <span class="player-count">
+                {{ leaderboard|length }} PLAYERS
+            </span>
+        </div>
+
+        <div class="leaderboard-table-wrap">
+
+            <table class="leaderboard-table">
+
+                <thead>
+                    <tr>
+                        <th>RANK</th>
+                        <th>PLAYER</th>
+                        <th>POINTS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for entry in leaderboard %}
+
+                    <tr {% if request.user.is_authenticated and entry.profile.user_id == request.user.id %}class="current-player"{% endif %}>
+
+                        <td class="rank-number">
+                            #{{ entry.position }}
+                        </td>
+
+                        <td>
+                            <div class="leaderboard-player">
+
+                                <div class="leaderboard-avatar">
+                                    {% if entry.profile.profile_picture %}
+                                        <img
+                                            src="{{ entry.profile.profile_picture.url }}"
+                                            alt=""
+                                        >
+                                    {% else %}
+                                        <i class="fa-solid fa-circle-user"></i>
+                                    {% endif %}
+                                </div>
+
+                                <span>{{ entry.profile.user.username }}</span>
+
+                                {% if request.user.is_authenticated and entry.profile.user_id == request.user.id %}
+                                    <span class="you-label">YOU</span>
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                        <td class="leaderboard-points">
+                            {{ entry.profile.points }} <span>PTS</span>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="3" class="empty-table">
+                            No players have joined the leaderboard yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="leaderboard-note">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>Rankings are based on total points earned through Footy's challenges.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

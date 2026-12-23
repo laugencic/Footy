@@ -1,11 +1,17 @@
 from django.shortcuts import render,redirect
 from .models import Profile
 from django.contrib.auth.models import User
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login,logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from core.models import Player,Team
 import random
+import re
+from .forms import ProfileForm
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from django.db import transaction, IntegrityError
+
 
 
 # these will be where the user interactions are handled 
@@ -13,24 +19,64 @@ import random
 def home(request):
     return render(request,'home.html')
 
+
 def register(request):
     if request.method == 'POST':
-        username = request.POST.get('username').strip()
-        password = request.POST.get('password').strip()
-        email    = request.POST.get('email')
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+        confirm_password = request.POST.get('confirm_password', '')
 
-        if not (username and password and email):
-            return render(request, 'register.html', {'error': 'All fields required'})
+        # 1. Check that all fields have been provided
+        if not all([username, email, password, confirm_password]):
+            return render(request, 'register.html', {
+                'error': 'All fields are required.'
+            })
 
-        if User.objects.filter(username=username).exists():
-            return render(request, 'register.html', {'error': 'Username taken'})
-        
-        if User.objects.filter(email=email).exists():
-            return render(request, 'register.html', {'error': 'Email already registered.'})
+        # 2. Check whether the username already exists
+        if User.objects.filter(username__iexact=username).exists():
+            return render(request, 'register.html', {
+                'error': 'Username already taken.'
+            })
 
-        user = User.objects.create_user(username=username, password=password, email=email)
-        Profile.objects.create(user=user)   # if you keep a separate Profile model
-        return redirect('profile')
+        # 3. Check whether the email already exists
+        if User.objects.filter(email__iexact=email).exists():
+            return render(request, 'register.html', {
+                'error': 'Email already registered.'
+            })
+
+        # 4. Confirm that both passwords match
+        if password != confirm_password:
+            return render(request, 'register.html', {
+                'error': 'Your passwords do not match.'
+            })
+
+        # 5. Validate password strength using Django's validators
+        try:
+            validate_password(password)
+        except ValidationError as error:
+            return render(request, 'register.html', {
+                'error': ' '.join(error.messages)
+            })
+
+        # 6. Create the user and their profile
+        try:
+            with transaction.atomic():
+                user = User.objects.create_user(
+                    username=username,
+                    email=email,
+                    password=password
+                )
+
+                Profile.objects.get_or_create(user=user)
+
+        except IntegrityError:
+            return render(request, 'register.html', {
+                'error': 'Unable to create your account. Please try again.'
+            })
+
+        # 7. Redirect after successful registration
+        return redirect('home')
 
     return render(request, 'register.html')
 
@@ -52,17 +98,52 @@ def login_view(request):
 
     return render(request, 'login.html')
 
+
+
+
 @login_required
 def profile(request):
-    profile=request.user.profile
-    return render(request,'profile.html',{'profile':profile})
 
-def logout(request):
-    return render(request,'logout.html')
+    profile, created = Profile.objects.get_or_create(
+        user=request.user
+    )
+
+    if request.method == 'POST':
+        form = ProfileForm(
+            request.POST,
+            request.FILES,
+            instance=profile
+        )
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Profile updated successfully!")
+            return redirect('profile')
+
+    else:
+        form = ProfileForm(instance=profile)
+
+    # Ranking: number of users with strictly more points, plus one.
+    ranking = Profile.objects.filter(
+        points__gt=profile.points
+    ).count() + 1
+
+    context = {
+        'profile': profile,
+        'form': form,
+        'ranking': ranking,
+        'total_users': Profile.objects.count(),
+        'points': profile.points,
+    }
+
+    return render(request, 'profile.html', context)
 
 
-
-import re
+def logout_user(request):
+    if request.method == "POST":
+        logout(request)
+        return redirect("home")
+    return render(request, "logout.html")   # show the confirmation
 
 def players(request):
 

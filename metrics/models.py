@@ -1,12 +1,26 @@
+# these are the metrics
 from django.db import models
 from django.contrib.auth.models import User
 # Create your models here.
 
+from django.db import models
+from django.contrib.auth.models import User
+
 
 class Profile(models.Model):
-    user=models.OneToOneField(User,on_delete=models.CASCADE,related_name='profile',null=True,blank=True)
-    
-    profile_picture=models.FileField(blank=True,null=True,upload_to='profile_pictures')
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='profile'
+    )
+
+    profile_picture = models.ImageField(
+        blank=True,
+        null=True,
+        upload_to='profile_pictures/'
+    )
+
+    points = models.PositiveIntegerField(default=0)
 
     def __str__(self):
-        return f"{self.user}'s profile"
+        return f"{self.user.username}'s profile"

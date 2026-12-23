@@ -1,0 +1,48 @@
+
+{% extends "main.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/games.css' %}">
+{% endblock %}
+
+{% block body %}
+<main class="games-page">
+  <header class="games-heading">
+    <span class="eyebrow">THE FOOTY COLLECTION</span>
+    <h1>Choose your challenge.</h1>
+    <p>Seven ways to test how well you know the beautiful game.</p>
+  </header>
+
+  <section class="game-grid">
+    <a class="game-card" href="{% url 'players' %}">
+      <span class="game-number">01</span><span class="game-icon"><i class="fa-solid fa-user"></i></span>
+      <h2>Guess the Player</h2><p>Recognise the player from their photograph.</p><span class="card-link">Play game <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="game-card" href="{% url 'teams' %}">
+      <span class="game-number">02</span><span class="game-icon"><i class="fa-solid fa-shield-halved"></i></span>
+      <h2>Guess the Team</h2><p>Identify clubs using their details.</p><span class="card-link">Play game <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="game-card" href="{% url 'game_mode' 'club-history' %}">
+      <span class="game-number">03</span><span class="game-icon"><i class="fa-solid fa-landmark"></i></span>
+      <h2>Club Through History</h2><p>Connect players to the clubs in their careers.</p><span class="card-link">Play game <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="game-card" href="{% url 'game_mode' 'career-stats' %}">
+      <span class="game-number">04</span><span class="game-icon"><i class="fa-solid fa-chart-simple"></i></span>
+      <h2>Career Statistics</h2><p>Identify players from appearances, goals and assists.</p><span class="card-link">Play game <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="game-card" href="{% url 'game_mode' 'decade' %}">
+      <span class="game-number">05</span><span class="game-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+      <h2>Guess the Decade</h2><p>Place football matches in the right era.</p><span class="card-link">Play game <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="game-card" href="{% url 'game_mode' 'transfer-history' %}">
+      <span class="game-number">06</span><span class="game-icon"><i class="fa-solid fa-right-left"></i></span>
+      <h2>Transfer History</h2><p>Follow the moves and identify the player.</p><span class="card-link">Play game <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    <a class="game-card" href="{% url 'game_mode' 'historical' %}">
+      <span class="game-number">07</span><span class="game-icon"><i class="fa-solid fa-trophy"></i></span>
+      <h2>Historical Football</h2><p>Explore verified facts from football history.</p><span class="card-link">Play game <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+  </section>
+</main>
+{% endblock %}

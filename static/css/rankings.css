@@ -1,0 +1,368 @@
+
+/* ===========================
+   RANKINGS PAGE
+=========================== */
+
+.rankings-page {
+    width: min(1100px, 90%);
+    margin: 70px auto 100px;
+    color: var(--footy-dark);
+}
+
+.rankings-heading {
+    margin-bottom: 55px;
+}
+
+.rankings-eyebrow {
+    display: block;
+    color: var(--footy-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.rankings-heading h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(43px, 6vw, 68px);
+    font-weight: 600;
+    line-height: 1;
+    margin: 0;
+}
+
+.rankings-heading h1 span {
+    color: var(--footy-accent);
+    font-style: italic;
+}
+
+.rankings-heading p {
+    color: var(--footy-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+/* ===========================
+   PODIUM
+=========================== */
+
+.podium-section {
+    background: var(--footy-surface);
+    border: 1px solid var(--footy-border);
+    padding: 30px;
+}
+
+.podium-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--footy-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.podium {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.podium-player {
+    min-width: 0;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid var(--footy-border);
+    background: var(--footy-bg);
+    transition: transform 0.25s ease;
+}
+
+.podium-player:hover {
+    transform: translateY(-5px);
+}
+
+.rank-1 {
+    background: var(--footy-dark);
+    color: white;
+    border-color: var(--footy-dark);
+}
+
+.podium-medal {
+    color: var(--footy-accent);
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.rank-1 .podium-medal {
+    color: #D6B66F;
+}
+
+.rank-2 .podium-medal {
+    color: #A9A9A9;
+}
+
+.rank-3 .podium-medal {
+    color: #B67B51;
+}
+
+.podium-avatar {
+    width: 85px;
+    height: 85px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 3px solid #DDD4C7;
+    background: #EAE5DC;
+    color: var(--footy-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.podium-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.podium-avatar i {
+    font-size: 70px;
+}
+
+.podium-position {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    color: var(--footy-accent);
+    margin-top: 20px;
+}
+
+.podium-player h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 600;
+    margin: 7px 0 15px;
+    overflow-wrap: anywhere;
+}
+
+.podium-points {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.podium-points span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--footy-accent);
+}
+
+/* ===========================
+   LEADERBOARD
+=========================== */
+
+.leaderboard-section {
+    margin-top: 65px;
+}
+
+.leaderboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 25px;
+}
+
+.leaderboard-heading h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.player-count {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--footy-muted);
+    padding-bottom: 8px;
+}
+
+.leaderboard-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--footy-border);
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--footy-surface);
+    text-align: left;
+}
+
+.leaderboard-table th {
+    padding: 17px 22px;
+    background: #EEEAE2;
+    color: var(--footy-muted);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    font-weight: 800;
+}
+
+.leaderboard-table td {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--footy-border);
+    font-size: 12px;
+}
+
+.leaderboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.rank-number {
+    font-weight: 800;
+    color: var(--footy-accent);
+    width: 100px;
+}
+
+.leaderboard-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+}
+
+.leaderboard-avatar {
+    width: 38px;
+    height: 38px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #EAE5DC;
+    color: var(--footy-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.leaderboard-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.leaderboard-avatar i {
+    font-size: 35px;
+}
+
+.leaderboard-points {
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.leaderboard-points span {
+    font-size: 9px;
+    color: var(--footy-muted);
+    letter-spacing: 1px;
+}
+
+.current-player {
+    background: #F0EDE6;
+}
+
+.current-player td {
+    font-weight: 700;
+}
+
+.you-label {
+    background: #E7DFD1;
+    color: #75644E;
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding: 5px 7px;
+}
+
+.empty-table {
+    text-align: center;
+    color: var(--footy-muted);
+    padding: 35px !important;
+}
+
+.empty-leaderboard {
+    text-align: center;
+    padding: 55px 20px;
+    color: var(--footy-muted);
+}
+
+.empty-leaderboard i {
+    font-size: 35px;
+    color: var(--footy-accent);
+}
+
+.empty-leaderboard h2 {
+    font-family: "Cormorant Garamond", serif;
+    color: var(--footy-dark);
+    font-size: 27px;
+}
+
+.empty-leaderboard p {
+    font-size: 12px;
+}
+
+.leaderboard-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    color: var(--footy-muted);
+    font-size: 11px;
+}
+
+.leaderboard-note i {
+    color: var(--footy-accent);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 650px) {
+    .rankings-page {
+        margin-top: 45px;
+    }
+
+    .podium-section {
+        padding: 18px;
+    }
+
+    .podium {
+        grid-template-columns: 1fr;
+    }
+
+    .podium-player {
+        padding: 25px;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 13px 12px;
+    }
+
+    .rank-number {
+        width: auto;
+    }
+
+    .leaderboard-player {
+        gap: 8px;
+    }
+
+    .leaderboard-avatar {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+    }
+
+    .leaderboard-player span {
+        overflow-wrap: anywhere;
+    }
+}

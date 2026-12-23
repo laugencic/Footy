@@ -1,23 +1,115 @@
-{% extends 'main.html'%}
+
+{% extends 'main.html' %}
 {% load static %}
 
-{% block body %}
-    <h1>This is the register page</h1>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
 
-    <form method="post">
-        {% csrf_token %}
+{% block body %}
+
+<section class="auth-page register-page">
+
+    <div class="auth-intro">
+        <span class="auth-eyebrow">FOOTY / JOIN THE GAME</span>
+        <h1>Every football mind <span>belongs here.</span></h1>
+        <p>
+            Create your account, challenge your knowledge
+            and earn your place among the best.
+        </p>
+    </div>
+
+    <div class="auth-card">
+
+        <div class="auth-card-heading">
+            <span class="auth-card-label">NEW PLAYER REGISTRATION</span>
+            <h2>Create account.</h2>
+            <p>It only takes a moment to get started.</p>
+        </div>
 
         {% if error %}
-            <p>{{error}}</p>
+            <div class="auth-error">{{ error }}</div>
         {% endif %}
-        <input type="text" placeholder="Username:" name="username"><br><br>
-        <input type="email"placeholder="Email:" name="email"><br><br>
-        <input type="password" placeholder="Password:" name="password"><br><br>
-        <input type="password" placeholder="Confirm Password:"><br><br>
 
-        <a href=""><i class="fa-brands fa-google"></i></a>
-        <a href="{% url 'login'%}">Login</a>
-        <button type="submit">Sign in</button>
-    </form>
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            <div class="auth-field">
+                <label for="username">Username</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-regular fa-user"></i>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="auth-field">
+                <label for="email">Email address</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="auth-field">
+                <label for="password">Password</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="auth-field">
+                <label for="confirm-password">Confirm password</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm_password"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Create account <span>→</span>
+            </button>
+        </form>
+
+        <div class="auth-switch">
+            <p>Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+        </div>
+
+        <div class="auth-card-footer">
+            <span>FOOTY</span>
+            <span>YOUR GAME STARTS HERE.</span>
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

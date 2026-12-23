@@ -1,12 +1,48 @@
-{% extends 'main.html'%}
+{% extends 'main.html' %}
 {% load static %}
 
-{% block body %}
-    <h1>This is the logout page</h1>
-    <form>
-        <h3>Do you want to log out?</h3>
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/logout.css' %}">
+{% endblock %}
 
-        <button type="submit">Yes</button>
-        <button>No</button>
-    </form>
+{% block body %}
+
+<section class="logout-page">
+
+    <div class="logout-card">
+
+        <div class="logout-icon">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </div>
+
+        <span class="logout-eyebrow">FOOTY ACCOUNT</span>
+
+        <h1>Taking a break?</h1>
+
+        <p class="logout-message">
+            Are you sure you want to log out of your account?
+            Your progress and points will be waiting when you return.
+        </p>
+
+        <form method="POST" class="logout-form">
+            {% csrf_token %}
+
+            <button type="submit" class="logout-confirm">
+                Yes, log me out
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <a href="{% url 'home' %}" class="logout-cancel">
+                No, take me back
+            </a>
+        </form>
+
+        <div class="logout-footer">
+            <span>YOUR GAME. YOUR PROGRESS.</span>
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

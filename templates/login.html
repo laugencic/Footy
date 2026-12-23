@@ -1,18 +1,91 @@
-{% extends 'main.html'%}
+
+{% extends 'main.html' %}
 {% load static %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
 {% block body %}
-    <h1>This is the login page</h1>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <form method="post">
-        {% csrf_token %}
-        <input type="text" placeholder="Username:"name="username"><br><br>
-        <input type="password" placeholder="Password:" name="password"><br><br>
+<section class="auth-page">
 
-        <a href=""><i class="fa-brands fa-google"></i></a>
-        <a href="{% url 'register'%}">Register</a> <br><br>
-        <button type="submit">Sign in</button>
+    <div class="auth-intro">
+        <span class="auth-eyebrow">FOOTY / WELCOME BACK</span>
+        <h1>Your next challenge <span>awaits.</span></h1>
+        <p>
+            Pick up where you left off. Test your football knowledge
+            and keep climbing the rankings.
+        </p>
+    </div>
 
-    </form>
+    <div class="auth-card">
+
+        <div class="auth-card-heading">
+            <span class="auth-card-label">PLAYER ACCESS</span>
+            <h2>Sign in.</h2>
+            <p>Enter your details to access your account.</p>
+        </div>
+
+        {% if error %}
+            <div class="auth-error">{{ error }}</div>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="auth-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            <div class="auth-field">
+                <label for="username">Username</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-regular fa-user"></i>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="auth-field">
+                <label for="password">Password</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Sign in <span>→</span>
+            </button>
+        </form>
+
+        <div class="auth-switch">
+            <p>New to Footy? <a href="{% url 'register' %}">Create an account</a></p>
+        </div>
+
+        <div class="auth-card-footer">
+            <span>FOOTY</span>
+            <span>THE BEAUTIFUL GAME, TESTED.</span>
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

@@ -1,10 +1,131 @@
-
 {% extends 'main.html' %}
 {% load static %}
 
-
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
 
 {% block body %}
-<h1>Coming soon</h1>
+
+<section class="profile-page">
+
+    <div class="profile-layout">
+
+        <!-- Profile identity -->
+        <div class="profile-card">
+
+            <div class="profile-card-top">
+                <span>PLAYER PROFILE</span>
+                <span class="profile-status">ACTIVE PLAYER</span>
+            </div>
+
+            <div class="profile-identity">
+
+                <div class="profile-avatar">
+                    {% if profile.profile_picture %}
+                        <img
+                            src="{{ profile.profile_picture.url }}"
+                            alt="{{ profile.user.username }}'s profile picture"
+                        >
+                        {% else %}
+                            <div class="avatar-placeholder">
+                                <i class="fa-solid fa-circle-user"></i>
+                            </div>
+                        {% endif %}
+                </div>
+
+                <div class="profile-user-details">
+                    <span class="profile-label">FOOTY PLAYER</span>
+                    <h2>{{ profile.user.username }}</h2>
+                    <p>Member since {{ profile.user.date_joined|date:"F Y" }}</p>
+                </div>
+
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-account-details">
+                <div>
+                    <span>Username</span>
+                    <strong>{{ profile.user.username }}</strong>
+                </div>
+
+
+            </div>
+
+            <div class="profile-edit">
+                <span class="profile-label">PERSONALISE YOUR PROFILE</span>
+                <h3>Update your picture</h3>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <label for="{{ form.profile_picture.id_for_label }}">
+                        Choose a profile picture
+                    </label>
+
+                    {{ form.profile_picture }}
+
+                    {% if form.profile_picture.errors %}
+                        <div class="form-error">
+                            {{ form.profile_picture.errors }}
+                        </div>
+                    {% endif %}
+
+                    <button type="submit" class="save-profile-btn">
+                        Save changes <span>→</span>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Performance -->
+        <div class="profile-performance">
+
+            <div class="performance-heading">
+                <span class="profile-eyebrow">YOUR PERFORMANCE</span>
+                <h2>The numbers behind your game.</h2>
+            </div>
+
+            <div class="performance-grid">
+
+                <div class="performance-card points-card">
+                    <span class="performance-number">{{ points }}</span>
+                    <span class="performance-title">TOTAL POINTS</span>
+                    <p>Points earned from your challenges.</p>
+                    <span class="performance-decoration">PTS</span>
+                </div>
+
+                <div class="performance-card ranking-card">
+                    <span class="performance-number">#{{ ranking }}</span>
+                    <span class="performance-title">GLOBAL RANK</span>
+                    <p>Your position among Footy players.</p>
+                    <span class="performance-decoration">RANK</span>
+                </div>
+
+            </div>
+
+            <div class="ranking-note">
+                <span class="ranking-note-icon">✦</span>
+                <div>
+                    <h3>Keep playing. Keep climbing.</h3>
+                    <p>
+                        Every correct answer brings you closer to the top
+                        of the Footy leaderboard.
+                    </p>
+                </div>
+            </div>
+
+            <div class="profile-footer">
+                <span>FOOTY / PLAYER STATISTICS</span>
+                <span>{{ total_users }} REGISTERED PLAYERS</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

@@ -3,3 +3,5 @@ from .models import *
 
 admin.site.register(Player)
 admin.site.register(Team)
+admin.site.register(GameQuestion)
+admin.site.register(ScoreEvent)

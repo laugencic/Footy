@@ -1,0 +1,272 @@
+
+/* ===========================
+   AUTHENTICATION PAGES
+=========================== */
+
+.auth-page {
+    width: min(1050px, 90%);
+    margin: 75px auto 100px;
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: center;
+    gap: 85px;
+    color: var(--footy-dark);
+}
+
+.auth-intro {
+    max-width: 470px;
+}
+
+.auth-eyebrow {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: var(--footy-accent);
+    margin-bottom: 22px;
+}
+
+.auth-intro h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(45px, 6vw, 72px);
+    font-weight: 600;
+    line-height: 1.02;
+    margin: 0;
+}
+
+.auth-intro h1 span {
+    color: var(--footy-accent);
+    font-style: italic;
+}
+
+.auth-intro p {
+    color: var(--footy-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 380px;
+    margin-top: 22px;
+}
+
+/* ===========================
+   AUTH CARD
+=========================== */
+
+.auth-card {
+    background: var(--footy-surface);
+    border: 1px solid var(--footy-border);
+    padding: 38px;
+    box-shadow: 0 15px 45px rgba(34, 35, 31, 0.035);
+}
+
+.auth-card-heading {
+    margin-bottom: 30px;
+}
+
+.auth-card-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--footy-accent);
+}
+
+.auth-card-heading h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 42px;
+    font-weight: 600;
+    margin: 8px 0 5px;
+}
+
+.auth-card-heading p {
+    font-size: 12px;
+    color: var(--footy-muted);
+    margin: 0;
+}
+
+/* ===========================
+   FORM
+=========================== */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.auth-field label {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.auth-input-wrap {
+    height: 49px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    border: 1px solid var(--footy-border);
+    background: var(--footy-bg);
+    transition: border-color 0.2s ease;
+}
+
+.auth-input-wrap:focus-within {
+    border-color: var(--footy-accent);
+}
+
+.auth-input-wrap i {
+    color: var(--footy-muted);
+    font-size: 13px;
+}
+
+.auth-input-wrap input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--footy-dark);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.auth-input-wrap input::placeholder {
+    color: #A4A49E;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.auth-submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 16px 19px;
+    margin-top: 7px;
+    border: none;
+    background: var(--footy-dark);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.auth-submit span {
+    font-size: 17px;
+}
+
+.auth-submit:hover {
+    background: var(--footy-accent);
+}
+
+/* ===========================
+   MESSAGES
+=========================== */
+
+.auth-error {
+    background: #F5E8E5;
+    border-left: 3px solid #A34D42;
+    color: #8A3E35;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 11px;
+}
+
+.auth-message {
+    background: #EAF0E8;
+    color: #526D55;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-size: 11px;
+}
+
+/* ===========================
+   SWITCH / FOOTER
+=========================== */
+
+.auth-switch {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.auth-switch p {
+    font-size: 11px;
+    color: var(--footy-muted);
+}
+
+.auth-switch a {
+    color: var(--footy-dark);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: var(--footy-accent);
+}
+
+.auth-card-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 20px;
+    margin-top: 25px;
+    border-top: 1px solid var(--footy-border);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--footy-muted);
+}
+
+/* ===========================
+   REGISTRATION
+=========================== */
+
+.register-page {
+    margin-top: 55px;
+}
+
+.register-page .auth-intro h1 {
+    font-size: clamp(43px, 5vw, 65px);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 800px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        max-width: 520px;
+        margin-top: 45px;
+    }
+
+    .auth-intro {
+        max-width: 100%;
+    }
+
+    .auth-intro h1 {
+        font-size: 52px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-intro h1 {
+        font-size: 44px;
+    }
+
+    .auth-card-footer {
+        font-size: 7px;
+    }
+}

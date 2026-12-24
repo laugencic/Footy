@@ -1,15 +1,22 @@
 
 {% extends "main.html" %}
 {% load static %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/game_mode.css' %}">
 {% endblock %}
+
 {% block extra_js %}
 <script src="{% static 'js/game_mode.js' %}" defer></script>
 {% endblock %}
+
 {% block body %}
 <main class="mode-page">
-  <a class="back-link" href="{% url 'games' %}"><i class="fa-solid fa-arrow-left"></i> All games</a>
+
+  <a class="back-link" href="{% url 'games' %}">
+    <i class="fa-solid fa-arrow-left"></i> All games
+  </a>
+
   <header class="mode-heading">
     <span class="eyebrow">FOOTY GAME MODE</span>
     <h1>{{ config.title }}</h1>
@@ -17,51 +24,124 @@
   </header>
 
   {% if question %}
+
     <section class="question-panel">
+
       <div class="question-meta">
         <span>{{ question.get_difficulty_display }}</span>
         <span>{{ question.base_points }} base points</span>
       </div>
+
       {% if question.image_url %}
-        <img class="question-image" src="{{ question.image_url }}" alt="Football question image">
+        <img
+          class="question-image"
+          src="{{ question.image_url }}"
+          alt="Football question image"
+        >
       {% endif %}
+
       <h2>{{ question.prompt }}</h2>
 
       {% if answered %}
+
         <div class="answer-feedback {% if is_correct %}correct{% else %}incorrect{% endif %}">
+
           {% if is_correct %}
-            <strong>Correct answer.</strong>
+            <strong>Correct answer!</strong>
+
             {% if result.already_played %}
-              This question has already earned you points.
+              You've already earned points for this question.
             {% else %}
-              You earned {{ result.points_awarded }} points.
+              You earned {{ result.points_awarded }} points!
             {% endif %}
+
           {% else %}
-            <strong>Not quite.</strong> The correct answer is {{ correct_answer }}.
+            <strong>Not quite.</strong>
+            The correct answer is {{ correct_answer }}.
           {% endif %}
+
         </div>
+
         {% if question.explanation %}
           <p class="explanation">{{ question.explanation }}</p>
         {% endif %}
-        <div class="score-line">Your total: <strong>{{ profile.points }} points</strong></div>
-        <a class="primary-action" href="{% url 'game_mode' mode %}">Next question <i class="fa-solid fa-arrow-right"></i></a>
+
+        <div class="score-line">
+          Your total:
+          <strong>{{ profile.points }} points</strong>
+        </div>
+
+        <a class="primary-action" href="{% url 'game_mode' mode %}">
+          Next question
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
       {% else %}
+
         <form method="post" class="answer-form">
           {% csrf_token %}
-          <input type="hidden" name="question_id" value="{{ question.pk }}">
+
+          <input
+            type="hidden"
+            name="question_id"
+            value="{{ question.pk }}"
+          >
+
           <label for="answer">Your answer</label>
-          <input id="answer" name="answer" type="text" autocomplete="off" placeholder="Type your answer..." required>
-          <button type="submit" class="primary-action">Submit answer <i class="fa-solid fa-arrow-right"></i></button>
+
+          <input
+            id="answer"
+            name="answer"
+            type="text"
+            autocomplete="off"
+            placeholder="Type your answer..."
+            required
+          >
+
+          <div class="game-actions">
+
+            <button
+              type="submit"
+              name="action"
+              value="submit"
+              class="primary-action"
+            >
+              Submit answer
+              <i class="fa-solid fa-check"></i>
+            </button>
+
+            <button
+              type="submit"
+              name="action"
+              value="next"
+              class="secondary-action"
+              formnovalidate
+            >
+              Next question
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+          </div>
+
         </form>
+
       {% endif %}
+
     </section>
+
   {% else %}
+
     <section class="question-panel empty-state">
       <i class="fa-regular fa-circle-check"></i>
       <h2>No more questions available right now.</h2>
-      <p>New questions will appear when more verified data is imported or generated.</p>
-      <a class="primary-action" href="{% url 'games' %}">Return to games</a>
+      <p>You've reached the end of the available questions in this mode.</p>
+
+      <a class="primary-action" href="{% url 'games' %}">
+        Return to games
+      </a>
     </section>
+
   {% endif %}
+
 </main>
 {% endblock %}

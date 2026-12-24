@@ -3,8 +3,10 @@ from django.shortcuts import render, get_object_or_404
 from django.db.models import Count
 from metrics.models import Profile
 from .models import GameQuestion, GameAttempt, ScoreEvent
-from .scoring import calculate_points, award_points
 from .question_generator import GENERATORS
+from .scoring import calculate_points, award_points, normalise_answer
+from django.shortcuts import redirect
+import random
 
 def home(request):
     return render(request, "home.html")
@@ -59,27 +61,91 @@ GAME_MODES = {
 def games(request):
     return render(request, "games.html", {"game_modes": GAME_MODES})
 
+def get_answered_subjects(profile, mode):
+    rewarded_ids = list(
+        ScoreEvent.objects.filter(
+            profile=profile,
+            mode=mode
+        ).values_list("reference_id", flat=True)
+    )
+
+    answered_questions = GameQuestion.objects.filter(
+        pk__in=[
+            int(question_id)
+            for question_id in rewarded_ids
+            if str(question_id).isdigit()
+        ]
+    )
+
+    subjects = set()
+
+    for question in answered_questions:
+        metadata = question.metadata or {}
+
+        subject_type = metadata.get("subject_type")
+        subject_id = metadata.get("subject_id")
+
+        if subject_type and subject_id is not None:
+            subjects.add((subject_type, str(subject_id)))
+
+    return subjects
+
 @login_required
 def game_mode(request, mode):
     config = GAME_MODES.get(mode)
+
     if not config:
         return render(request, "games.html", status=404)
 
     profile, _ = Profile.objects.get_or_create(user=request.user)
 
+    # Questions skipped by this player during this session
+    skipped_key = f"skipped_questions_{config['mode']}"
+    skipped_ids = request.session.get(skipped_key, [])
+
     if request.method == "POST":
         question = get_object_or_404(
-            GameQuestion, pk=request.POST.get("question_id"),
-            mode=config["mode"], is_active=True
+            GameQuestion,
+            pk=request.POST.get("question_id"),
+            mode=config["mode"],
+            is_active=True
         )
-        answer = request.POST.get("answer", "").strip()
-        accepted = [question.answer, *(question.accepted_answers or [])]
-        accepted_normalised = {
-            str(item).strip().casefold() for item in accepted if item
-        }
-        correct = bool(answer) and answer.casefold() in accepted_normalised
 
-        points = calculate_points(question.base_points, question.difficulty) if correct else 0
+        action = request.POST.get("action", "submit")
+
+        # NEXT BUTTON: skip without recording an incorrect answer
+        if action == "next":
+            if question.pk not in skipped_ids:
+                skipped_ids.append(question.pk)
+
+            request.session[skipped_key] = skipped_ids
+            return redirect("game_mode", mode=mode)
+
+        # SUBMIT BUTTON
+        answer = request.POST.get("answer", "").strip()
+
+        accepted = [
+            question.answer,
+            *(question.accepted_answers or [])
+        ]
+
+        accepted_normalised = {
+            normalise_answer(item)
+            for item in accepted if item
+        }
+
+        correct = (
+            bool(answer)
+            and normalise_answer(answer) in accepted_normalised
+        )
+
+        points = (
+            calculate_points(
+                question.base_points,
+                question.difficulty
+            )
+            if correct else 0
+        )
 
         attempt = GameAttempt.objects.create(
             profile=profile,
@@ -88,8 +154,13 @@ def game_mode(request, mode):
             is_correct=correct,
             points_awarded=points,
         )
+        if question.pk not in skipped_ids:
+            skipped_ids.append(question.pk)
+
+        request.session[skipped_key] = skipped_ids
 
         result = None
+
         if correct:
             result = award_points(
                 user=request.user,
@@ -98,6 +169,7 @@ def game_mode(request, mode):
                 submitted_answer=answer,
                 points=points,
             )
+
             profile.refresh_from_db()
 
         return render(request, "game_mode.html", {
@@ -112,28 +184,51 @@ def game_mode(request, mode):
             "answered": True,
         })
 
-    rewarded_ids = [
-        int(reference_id)
-        for reference_id in ScoreEvent.objects.filter(
-            profile=profile,
-            mode=config["mode"]
-        ).values_list("reference_id", flat=True)
-        if str(reference_id).isdigit()
-    ]
+    # GET: select an unanswered and unskipped question
 
-    question = (GameQuestion.objects.filter(
-        mode=config["mode"], is_active=True
-    ).exclude(pk__in=rewarded_ids).order_by("?").first())
+    answered_subjects = get_answered_subjects(
+        profile,
+        config["mode"]
+    )
 
-    if question is None:
-        generator = GENERATORS.get(config["mode"])
-        if generator:
-            generator()
-            question = (GameQuestion.objects.filter(
-                mode=config["mode"], is_active=True
-            ).exclude(pk__in=rewarded_ids).order_by("?").first())
+    excluded_ids = set(skipped_ids)
+
+    questions = GameQuestion.objects.filter(
+        mode=config["mode"],
+        is_active=True
+    ).exclude(
+        pk__in=excluded_ids
+    )
+
+    available_questions = []
+
+    for question in questions:
+        metadata = question.metadata or {}
+
+        subject_type = metadata.get("subject_type")
+        subject_id = metadata.get("subject_id")
+
+        subject = (
+            (subject_type, str(subject_id))
+            if subject_type and subject_id is not None
+            else None
+        )
+
+        # Exclude subjects the player has already identified correctly.
+        if subject and subject in answered_subjects:
+            continue
+
+        available_questions.append(question)
+
+    question = (
+        random.choice(available_questions)
+        if available_questions
+        else None
+    )
 
     return render(request, "game_mode.html", {
-        "config": config, "mode": mode,
-        "question": question, "profile": profile,
+        "config": config,
+        "mode": mode,
+        "question": question,
+        "profile": profile,
     })

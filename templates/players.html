@@ -1,4 +1,4 @@
-{% extends 'main.html'%}
+{% extends 'main.html' %}
 {% load static %}
 
 {% block extra_css %}
@@ -8,7 +8,6 @@
 {% block extra_js %}
 <script src="{% static 'js/players.js' %}" defer></script>
 {% endblock %}
-
 
 {% block body %}
 
@@ -32,11 +31,17 @@
             <div id="container" class="player-image-frame">
 
                 {% if player %}
-                    <img
-                        src="{{ player.photo }}"
-                        alt="Guess the football player"
-                        class="quiz-player-image"
-                    >
+                    {% if player.image_url %}
+                        <img
+                            src="{{ player.image_url }}"
+                            alt="Guess the football player"
+                            class="quiz-player-image"
+                        >
+                    {% else %}
+                        <div class="empty-player">
+                            <span>IMAGE UNAVAILABLE</span>
+                        </div>
+                    {% endif %}
                 {% else %}
                     <div class="empty-player">
                         <span>NO PLAYER AVAILABLE</span>
@@ -62,54 +67,61 @@
 
             <div id="error">
                 {% if error %}
-                    <p>{{error}}</p>
+                    <p>{{ error }}</p>
                 {% endif %}
 
                 {% if success %}
-                    <p>{{success}}</p>
+                    <p>{{ success }}</p>
                 {% endif %}
             </div>
 
-            <form method="post" id="player_answer">
+            {% if player %}
 
-                {% csrf_token %}
+                <form method="post" id="player_answer">
 
-                <input type="hidden" name="action" value="submit">
+                    {% csrf_token %}
 
-                <label for="answer">PLAYER NAME</label>
+                    <input type="hidden" name="action" value="submit">
 
-                <input
-                    type="text"
-                    placeholder="Enter player's name..."
-                    name="player_answer"
-                    id="answer"
-                    autocomplete="off"
-                    required
-                >
+                    <label for="answer">PLAYER NAME</label>
 
-                {% if player %}
+                    <input
+                        type="text"
+                        placeholder="Enter player's name..."
+                        name="player_answer"
+                        id="answer"
+                        autocomplete="off"
+                        required
+                    >
+
                     <input
                         type="hidden"
-                        value="{{ player.player_id }}"
+                        value="{{ player.transfermarkt_id }}"
                         name="player_id_submitted"
                     >
-                {% endif %}
 
-                <div class="quiz-buttons">
+                    <div class="quiz-buttons">
 
-                    <button type="submit" id="submit">
-                        Submit
-                    </button>
+                        <button type="submit" id="submit">
+                            Submit
+                        </button>
 
-                    <button type="button" id="next">
-                        Next
-                    </button>
+                        <button type="button" id="next">
+                            Next
+                        </button>
 
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <div class="empty-player">
+                    <h2>You've completed the challenge!</h2>
+                    <p>There are currently no more players available.</p>
                 </div>
 
-            </form>
-
-
+            {% endif %}
 
             <div id="feedback" class="answer-feedback" aria-live="polite">
             </div>

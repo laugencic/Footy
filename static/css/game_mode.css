@@ -15,3 +15,27 @@
 .answer-feedback.correct{background:#F0F5EF;border-color:#64835F}.answer-feedback.incorrect{background:#F8F0EC;border-color:#A66D55}
 .explanation{color:var(--footy-muted,#858681);line-height:1.7}.score-line{margin-top:18px}.empty-state{text-align:center}.empty-state>i{font-size:2rem;color:#A18D73}
 @media(max-width:560px){.mode-page{padding:36px 18px 65px}.question-meta{font-size:.68rem}}
+
+
+.game-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.secondary-action {
+    padding: 13px 22px;
+    border: 1px solid var(--footy-border);
+    background: transparent;
+    color: var(--footy-dark);
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.secondary-action:hover {
+    background: var(--footy-dark);
+    color: white;
+}

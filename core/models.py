@@ -3,9 +3,6 @@ from django.db import models
 from django.conf import settings
 
 
-# =========================================================
-# EXISTING MODELS — PRESERVED
-# =========================================================
 
 class Team(models.Model):
     name = models.CharField(max_length=100)
@@ -32,12 +29,6 @@ class Player(models.Model):
     def __str__(self):
         return f"{self.name} details"
 
-
-# =========================================================
-# CONNECTED FOOTBALL DATA
-# These models store the imported Transfermarkt data.
-# They are separate from the existing API-based models.
-# =========================================================
 
 class FootballClub(models.Model):
     transfermarkt_id = models.CharField(
@@ -203,9 +194,6 @@ class FootballMatch(models.Model):
         return f"Match {self.source_id}"
 
 
-# =========================================================
-# PLAYER CAREER RECORDS
-# =========================================================
 
 class TransferRecord(models.Model):
     source_key = models.CharField(max_length=100, unique=True)
@@ -331,10 +319,6 @@ class PlayerValuation(models.Model):
         return f"{self.player.name} valuation"
 
 
-# =========================================================
-# HISTORICAL FACTS
-# Wikidata and other verified sources can enrich these.
-# =========================================================
 
 class HistoricalFact(models.Model):
     player = models.ForeignKey(
@@ -388,10 +372,6 @@ class HistoricalFact(models.Model):
     def __str__(self):
         return self.title
 
-
-# =========================================================
-# QUESTION SYSTEM
-# =========================================================
 
 class GameQuestion(models.Model):
 

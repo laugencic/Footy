@@ -1,4 +1,3 @@
-
 {% extends 'main.html' %}
 {% load static %}
 
@@ -30,15 +29,30 @@
 
             <div class="team-crest-area">
                 <div class="crest-circle">
-                    <img src="{{ team.crest }}" alt="Football club crest">
+
+                    {% if team.image_url %}
+                        <img
+                            src="{{ team.image_url }}"
+                            alt="Football club crest"
+                        >
+                    {% else %}
+                        <span>CREST UNAVAILABLE</span>
+                    {% endif %}
+
                 </div>
-                <p>Can you recognise this crest?</p>
+
+                <p>Can you recognise this club?</p>
             </div>
 
             <form method="post" id="team_answer" class="team-answer-form">
+
                 {% csrf_token %}
 
-                <input type="hidden" name="team_id_submitted" value="{{ team.team_id }}">
+                <input
+                    type="hidden"
+                    name="team_id_submitted"
+                    value="{{ team.transfermarkt_id }}"
+                >
 
                 <div class="team-input-grid">
 
@@ -75,19 +89,10 @@
                         >
                     </div>
 
-                    <div class="team-input-group">
-                        <label for="year-formed">Year founded</label>
-                        <input
-                            type="number"
-                            id="year-formed"
-                            name="year_formed"
-                            placeholder="e.g. 1880"
-                        >
-                    </div>
-
                 </div>
 
                 <div class="team-form-actions">
+
                     <button type="submit" id="submit" class="team-submit-btn">
                         Submit answers
                     </button>
@@ -96,6 +101,7 @@
                         Next club
                         <span aria-hidden="true">→</span>
                     </button>
+
                 </div>
 
             </form>
@@ -130,17 +136,17 @@
                 </div>
             {% endif %}
 
-                    </div>
+        </div>
 
-            {% else %}
+    {% else %}
 
-                <div class="no-teams">
-                    <span class="section-eyebrow">NOT AVAILABLE</span>
-                    <h2>No teams found</h2>
-                    <p>There are currently no teams available for this challenge.</p>
-                </div>
+        <div class="no-teams">
+            <span class="section-eyebrow">CHALLENGE COMPLETED</span>
+            <h2>No more clubs available</h2>
+            <p>You've reached the end of the available club challenge.</p>
+        </div>
 
-            {% endif %}
+    {% endif %}
 
     <div class="teams-bottom-note">
         <span></span>

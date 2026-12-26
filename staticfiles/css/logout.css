@@ -1,0 +1,151 @@
+/* ================================
+   LOGOUT PAGE
+================================ */
+
+.logout-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+    background: var(--footy-bg);
+}
+
+.logout-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 55px 45px 35px;
+    background: var(--footy-surface);
+    border: 1px solid var(--footy-border);
+    text-align: center;
+    border-radius: 4px;
+}
+
+/* Icon */
+
+.logout-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAE5DC;
+    color: var(--footy-accent);
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+/* Heading */
+
+.logout-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--footy-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.logout-card h1 {
+    margin: 0 0 15px;
+    color: var(--footy-dark);
+    font-family: 'Manrope', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+}
+
+.logout-message {
+    max-width: 330px;
+    margin: 0 auto 35px;
+    color: var(--footy-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Buttons */
+
+.logout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.logout-confirm {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid var(--footy-dark);
+    background: var(--footy-dark);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.logout-confirm:hover {
+    background: var(--footy-accent);
+    border-color: var(--footy-accent);
+}
+
+.logout-confirm i {
+    transition: transform 0.25s ease;
+}
+
+.logout-confirm:hover i {
+    transform: translateX(4px);
+}
+
+.logout-cancel {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--footy-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.logout-cancel:hover {
+    color: var(--footy-dark);
+}
+
+/* Footer */
+
+.logout-footer {
+    margin-top: 35px;
+    padding-top: 22px;
+    border-top: 1px solid var(--footy-border);
+}
+
+.logout-footer span {
+    color: #A5A59E;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Responsive */
+
+@media (max-width: 500px) {
+    .logout-page {
+        padding: 45px 16px;
+    }
+
+    .logout-card {
+        padding: 45px 25px 30px;
+    }
+
+    .logout-card h1 {
+        font-size: 27px;
+    }
+}

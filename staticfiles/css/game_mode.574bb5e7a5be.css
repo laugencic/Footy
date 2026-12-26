@@ -1,0 +1,41 @@
+
+.mode-page{max-width:850px;margin:0 auto;padding:48px 24px 90px;color:var(--footy-dark,#22231F)}
+.back-link{display:inline-block;color:var(--footy-muted,#858681);text-decoration:none;font-size:.85rem;margin-bottom:42px}
+.back-link i{margin-right:8px}.mode-heading{margin-bottom:30px}
+.mode-heading h1{font-size:clamp(2rem,5vw,3.3rem)}
+.question-panel{background:#fff;border:1px solid var(--footy-border,#E7E7E1);padding:clamp(24px,5vw,48px);border-radius:5px}
+.question-meta{display:flex;justify-content:space-between;gap:12px;color:var(--footy-muted,#858681);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}
+.question-panel h2{font:700 clamp(1.25rem,3vw,1.8rem)/1.5 Manrope,sans-serif;margin:32px 0}
+.question-image{display:block;max-width:100%;max-height:300px;object-fit:contain;margin:28px auto 0}
+.answer-form{display:grid;gap:12px}.answer-form label{font-size:.82rem;font-weight:700}
+.answer-form input{width:100%;box-sizing:border-box;padding:15px 16px;border:1px solid #DCDCD5;border-radius:3px;background:#FAFAF8;font:inherit;outline:none}
+.answer-form input:focus{border-color:#A18D73}
+.primary-action{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;padding:14px 20px;margin-top:12px;background:#252620;color:white;text-decoration:none;border:0;border-radius:3px;font:700 .85rem Manrope,sans-serif;cursor:pointer}
+.primary-action:hover{background:#45463D}.answer-feedback{padding:16px;margin-top:25px;line-height:1.6;border-left:3px solid}
+.answer-feedback.correct{background:#F0F5EF;border-color:#64835F}.answer-feedback.incorrect{background:#F8F0EC;border-color:#A66D55}
+.explanation{color:var(--footy-muted,#858681);line-height:1.7}.score-line{margin-top:18px}.empty-state{text-align:center}.empty-state>i{font-size:2rem;color:#A18D73}
+@media(max-width:560px){.mode-page{padding:36px 18px 65px}.question-meta{font-size:.68rem}}
+
+
+.game-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.secondary-action {
+    padding: 13px 22px;
+    border: 1px solid var(--footy-border);
+    background: transparent;
+    color: var(--footy-dark);
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.secondary-action:hover {
+    background: var(--footy-dark);
+    color: white;
+}

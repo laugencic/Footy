@@ -3,3 +3,8 @@
 notes.txt
 footy_data.json
 Data/
+footy_local_backup.dump
+backup_contents.txt
+local_schema.sql
+render_before_restore.dump
+render_schema.sql

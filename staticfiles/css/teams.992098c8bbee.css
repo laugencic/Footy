@@ -1,0 +1,357 @@
+
+/* =========================================
+   TEAMS PAGE
+========================================= */
+
+.teams-page {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+    padding: 75px 0 55px;
+}
+
+/* Heading */
+
+.teams-heading {
+    max-width: 680px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--footy-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+}
+
+.teams-heading h1 {
+    margin: 0;
+    color: var(--footy-dark);
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600;
+    letter-spacing: -2px;
+    line-height: 1.15;
+}
+
+.teams-heading h1 span {
+    color: var(--footy-accent);
+}
+
+.teams-heading p {
+    max-width: 520px;
+    margin: 18px auto 0;
+    color: var(--footy-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Quiz container */
+
+.team-quiz {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px 42px 40px;
+    background: var(--footy-surface);
+    border: 1px solid var(--footy-border);
+    border-radius: 5px;
+}
+
+/* Quiz header */
+
+.team-quiz-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--footy-border);
+}
+
+.quiz-label,
+.quiz-number {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.quiz-label {
+    color: var(--footy-dark);
+}
+
+.quiz-number {
+    color: var(--footy-muted);
+}
+
+/* Crest */
+
+.team-crest-area {
+    padding: 42px 0 35px;
+    text-align: center;
+}
+
+.crest-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto;
+    padding: 25px;
+    background: var(--footy-bg);
+    border: 1px solid var(--footy-border);
+    border-radius: 50%;
+}
+
+.crest-circle img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.team-crest-area p {
+    margin: 17px 0 0;
+    color: var(--footy-muted);
+    font-size: 13px;
+}
+
+/* Input grid */
+
+.team-input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.team-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.team-input-group label {
+    color: var(--footy-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.team-input-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    color: var(--footy-dark);
+    background: var(--footy-bg);
+    border: 1px solid var(--footy-border);
+    border-radius: 3px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease;
+}
+
+.team-input-group input::placeholder {
+    color: #a5a59f;
+}
+
+.team-input-group input:focus {
+    border-color: var(--footy-accent);
+}
+
+/* Buttons */
+
+.team-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.team-form-actions button {
+    min-height: 47px;
+    padding: 0 22px;
+    border: 1px solid var(--footy-dark);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.team-submit-btn {
+    flex: 1;
+    color: white;
+    background: var(--footy-dark);
+}
+
+.team-submit-btn:hover {
+    background: var(--footy-accent);
+    border-color: var(--footy-accent);
+}
+
+.team-next-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: var(--footy-dark);
+    background: transparent;
+}
+
+.team-next-btn:hover {
+    color: white;
+    background: var(--footy-dark);
+}
+
+.team-next-btn span {
+    font-size: 17px;
+}
+
+/* Empty state */
+
+.no-teams {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 70px 25px;
+    text-align: center;
+    background: var(--footy-surface);
+    border: 1px solid var(--footy-border);
+}
+
+.no-teams h2 {
+    margin: 0 0 12px;
+    color: var(--footy-dark);
+    font-family: "Manrope", sans-serif;
+    font-size: 30px;
+}
+
+.no-teams p {
+    color: var(--footy-muted);
+    font-size: 14px;
+}
+
+/* Bottom note */
+
+.teams-bottom-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 55px;
+}
+
+.teams-bottom-note span {
+    width: 35px;
+    height: 1px;
+    background: var(--footy-border);
+}
+
+.teams-bottom-note p {
+    color: var(--footy-muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .teams-page {
+        padding-top: 50px;
+    }
+
+    .teams-heading {
+        margin-bottom: 35px;
+    }
+
+    .team-quiz {
+        padding: 22px 18px 28px;
+    }
+
+    .crest-circle {
+        width: 155px;
+        height: 155px;
+    }
+
+    .team-input-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .team-form-actions {
+        flex-direction: column;
+    }
+
+    .team-form-actions button {
+        width: 100%;
+    }
+
+    .quiz-number {
+        font-size: 8px;
+    }
+
+    .teams-bottom-note {
+        gap: 8px;
+    }
+
+    .teams-bottom-note p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+
+
+.quiz-result {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.quiz-result.success {
+    background: #edf4ed;
+    color: #356b40;
+}
+
+.quiz-result.error {
+    background: #f8eeee;
+    color: #9a4141;
+}
+
+.answer-breakdown {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--footy-surface);
+    border: 1px solid var(--footy-border);
+    border-radius: 8px;
+}
+
+.answer-breakdown h3 {
+    margin: 0 0 16px;
+    font-size: 15px;
+}
+
+.feedback-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--footy-border);
+    font-size: 13px;
+}
+
+.feedback-item:last-child {
+    border-bottom: none;
+}
+
+.correct {
+    color: #438052;
+}
+
+.incorrect {
+    color: #a64d4d;
+}

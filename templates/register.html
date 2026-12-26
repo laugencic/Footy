@@ -1,10 +1,11 @@
-
 {% extends 'main.html' %}
 {% load static %}
+{% load socialaccount %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/auth.css' %}">
 {% endblock %}
+
 
 {% block body %}
 
@@ -98,7 +99,22 @@
                 Create account <span>→</span>
             </button>
         </form>
+        
+        <div class="auth-divider">
+            <span>OR CONTINUE WITH</span>
+        </div>
 
+        <form method="POST" action="{% provider_login_url 'google' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="google-auth-button">
+                <img
+                    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                    alt=""
+                >
+                Continue with Google
+            </button>
+        </form>
         <div class="auth-switch">
             <p>Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
         </div>
